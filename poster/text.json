@@ -1,0 +1,33 @@
+{
+ "title": "Clean Accuracy Lies: Stress-Testing SMS Spam Detectors",
+ "subtitle": "99% accurate filters, obfuscated spam, and which defenses actually hold",
+ "authors": "Mohammed Kaif Ali, Aakash Jeyakanthan, Sheik Yeasin Sami, Abhishek Chandra, Muslim Khzir, Shashank Sathiyanarayanan",
+ "solved_intro": "On the standard UCI SMS Spam Collection, the simplest models already score near perfect. Chasing another 0.1% of clean accuracy is not a research question.",
+ "solved_point": "So we asked a different question: what happens when the spammer fights back?",
+ "threat": "Real spammers disguise trigger words so filters miss them while humans still read them. Threat model: the spammer edits spam only; normal messages (ham) are never altered.",
+ "threat_note": "Each trick is applied to 0%, 10%, 25%, 50% or 100% of the words in every test spam.",
+ "method": [
+  ["Data. ", "UCI SMS Spam Collection (5,574 messages). 403 exact duplicates removed before a stratified 70/15/15 split, so the test set cannot be memorised (5,171 kept, 98 spam in test)."],
+  ["14 models. ", "Naive Bayes, logistic regression, linear SVMs on words and on character n-grams, a character CNN, fine-tuned DistilBERT, and the DistilBERT plus CharCNN fusion from our study report."],
+  ["Obfuscation suite. ", "4 tricks at 5 strengths on every model."],
+  ["Adaptive attack. ", "Black-box greedy search: try every word and trick, keep the edit that lowers the spam score most, stop when the message passes as ham (up to 8 edits)."],
+  ["Defenses. ", "Input normalization (Unicode folding, look-alike map, joining separated letters, decoding leetspeak), adversarial augmentation (half the training spam obfuscated each epoch), and character features."],
+  ["Cost. ", "Ham wrongly blocked, CPU latency per message, model size."]
+ ],
+ "curve_caption": "Share of test spam still caught as more words get look-alike letters (Latin o swapped for Cyrillic о: identical on screen, different to the model).",
+ "curve_models": ["svm_word", "distilbert", "fusion", "charcnn", "svm_char_norm", "distilbert_aug_norm"],
+ "table_caption": "Spam caught (recall) when every eligible word is obfuscated. Red: dropped more than 25 points from clean.",
+ "table_models": ["nb_word", "svm_word", "svm_char", "svm_char_norm", "charcnn", "distilbert", "fusion", "distilbert_aug", "distilbert_aug_norm"],
+ "table_note": "Neural models catch 100% of leetspeak spam because digits are already a strong spam cue in this data (prices, phone numbers). That is a shortcut, not robustness.",
+ "adaptive_caption": "Of the spam each model catches, the share an attacker gets past it with at most 8 word edits, using only the model's score.",
+ "adaptive_models": ["svm_word", "svm_char", "svm_char_norm", "charcnn", "distilbert", "fusion", "distilbert_aug", "distilbert_aug_norm"],
+ "cost_models": ["svm_word", "svm_char_norm", "charcnn", "distilbert", "distilbert_aug_norm"],
+ "takeaways": [
+  ["Clean accuracy hides fragility. ", "DistilBERT has the best clean F1 (0.974) yet catches only 33% of spam with look-alike letters."],
+  ["The fusion model we planned did not help. ", "It was the least robust model; the adaptive attack evades 77%."],
+  ["Augmentation alone is not enough. ", "Adaptive evasion stays at 36%; adding normalization cuts it to 12%."],
+  ["Small can be enough. ", "Character SVM plus normalization: about 1 ms and under 1 MB per message, versus 26 ms and 265 MB for DistilBERT."],
+  ["Next, by Dec 11: ", "drift test on newer SMS data, tricks held out of training, LLM zero-shot baseline, 5 random seeds."]
+ ],
+ "footer": "Single training seed; the test split has 98 spam, so one message is about one point of recall. References: Almeida et al., DocEng 2011 (dataset); Mishra and Joshi, Procedia CS 2026 (BERT plus CharCNN fusion); Hur et al., Int. J. Inf. Secur. 2026 (LLMs, drift, attacks); Sanh et al., 2019 (DistilBERT). Code and results: Group 13 repository."
+}

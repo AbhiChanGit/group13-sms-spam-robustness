@@ -1,0 +1,15 @@
+model,size_mb,cpu_ms_per_msg,gpu_ms_per_msg
+charcnn,0.4,0.98,2.07
+charcnn_aug,0.4,1.06,2.33
+distilbert,265.5,26.86,17.38
+distilbert_aug,265.5,26.43,14.01
+distilbert_aug_norm,265.5,26.37,15.33
+distilbert_norm,265.5,26.71,16.05
+fusion,266.3,27.77,17.6
+fusion_aug,266.3,27.72,17.86
+lr_word,1.2,0.88,
+nb_word,0.3,0.51,
+svm_char,0.8,1.05,
+svm_char_norm,0.8,1.17,
+svm_word,1.2,0.9,
+svm_word_norm,1.2,0.94,

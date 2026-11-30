@@ -1,0 +1,103 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+charcnn                clean recall 0.929  worst recall 0.847
+charcnn_aug            clean recall 0.929  worst recall 0.918
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 6056.84it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+distilbert             clean recall 0.959  worst recall 0.265
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 4708.94it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+distilbert_aug         clean recall 0.939  worst recall 0.684
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 5113.01it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+distilbert_aug_norm    clean recall 0.959  worst recall 0.959
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 3033.13it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+distilbert_norm        clean recall 0.939  worst recall 0.633
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 3643.55it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+fusion                 clean recall 0.949  worst recall 0.122
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 1892.51it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+fusion_aug             clean recall 0.918  worst recall 0.633
+lr_word                clean recall 0.908  worst recall 0.449
+nb_word                clean recall 0.898  worst recall 0.592
+svm_char               clean recall 0.949  worst recall 0.469
+svm_char_norm          clean recall 0.949  worst recall 0.888
+svm_word               clean recall 0.888  worst recall 0.388
+svm_word_norm          clean recall 0.888  worst recall 0.388
+attack               clean  clean_fpr  homoglyph   leet  mixed  separator   typo
+model                                                                           
+charcnn              0.929      0.007      0.918  1.000  0.969      0.847  0.929
+charcnn_aug          0.929      0.007      0.939  1.000  0.980      0.969  0.918
+distilbert           0.959      0.002      0.326  1.000  0.765      0.265  0.582
+distilbert_aug       0.939      0.000      1.000  1.000  1.000      1.000  0.684
+distilbert_aug_norm  0.959      0.002      0.959  1.000  0.990      0.969  0.959
+distilbert_norm      0.939      0.002      0.939  0.990  0.980      0.949  0.633
+fusion               0.949      0.002      0.174  1.000  0.459      0.122  0.408
+fusion_aug           0.918      0.000      0.990  1.000  0.990      1.000  0.633
+lr_word              0.908      0.007      0.561  0.551  0.531      0.520  0.449
+nb_word              0.898      0.007      0.612  0.612  0.592      0.592  0.653
+svm_char             0.949      0.002      0.867  0.959  0.847      0.469  0.888
+svm_char_norm        0.949      0.002      0.949  0.949  0.939      0.939  0.888
+svm_word             0.888      0.003      0.551  0.541  0.510      0.480  0.388
+svm_word_norm        0.888      0.003      0.888  0.806  0.826      0.867  0.388

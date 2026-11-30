@@ -1,0 +1,16 @@
+[charcnn_aug] epoch 1/15 loss 0.2447 val f1 0.9215 fpr 0.0074
+[charcnn_aug] epoch 2/15 loss 0.0765 val f1 0.9297 fpr 0.0015
+[charcnn_aug] epoch 3/15 loss 0.0547 val f1 0.9688 fpr 0.0015
+[charcnn_aug] epoch 4/15 loss 0.0386 val f1 0.9794 fpr 0.0015
+[charcnn_aug] epoch 5/15 loss 0.0244 val f1 0.9845 fpr 0.0000
+[charcnn_aug] epoch 6/15 loss 0.0273 val f1 0.9684 fpr 0.0000
+[charcnn_aug] epoch 7/15 loss 0.0205 val f1 0.9738 fpr 0.0000
+[charcnn_aug] epoch 8/15 loss 0.0154 val f1 0.9792 fpr 0.0000
+[charcnn_aug] epoch 9/15 loss 0.0157 val f1 0.9792 fpr 0.0000
+[charcnn_aug] epoch 10/15 loss 0.0087 val f1 0.9738 fpr 0.0000
+[charcnn_aug] epoch 11/15 loss 0.0132 val f1 0.9744 fpr 0.0029
+[charcnn_aug] epoch 12/15 loss 0.0094 val f1 0.9519 fpr 0.0000
+[charcnn_aug] epoch 13/15 loss 0.0090 val f1 0.9630 fpr 0.0000
+[charcnn_aug] epoch 14/15 loss 0.0083 val f1 0.9405 fpr 0.0000
+[charcnn_aug] epoch 15/15 loss 0.0095 val f1 0.9845 fpr 0.0000
+{'model': 'charcnn_aug', 'split': 'test', 'train_seconds': 26.7, 'accuracy': 0.9845, 'precision': 0.9479, 'recall': 0.9286, 'f1': 0.9381, 'fpr': 0.0074}

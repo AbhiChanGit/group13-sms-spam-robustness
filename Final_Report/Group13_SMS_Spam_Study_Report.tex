@@ -1,0 +1,165 @@
+\documentclass[conference]{IEEEtran}
+% Built on the course-provided IEEE conference template (version 6/27/2024).
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Noise-Robust SMS Spam Detection:\\ Background and Related Studies}
+
+\author{\IEEEauthorblockN{Group 13: Mohammed Kaif Ali, Aakash Jeyakanthan, Sheik Yeasin Sami,\\
+Abhishek Chandra, Muslim Khzir, Shashank Sathiyanarayanan}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+\textit{University of Cincinnati}\\
+Cincinnati, OH, USA}
+}
+
+\maketitle
+
+\begin{abstract}
+Short Message Service (SMS) spam remains a practical security problem because spam messages are now a common delivery channel for phishing and fraud. Published SMS spam classifiers report accuracies above 97\% on the public SMS Spam Collection, yet these figures are usually measured on clean, static benchmark splits. Spammers deliberately misspell words, insert symbols and swap look-alike characters, and the language of spam campaigns changes over time. This report reviews the problem background and five recent and foundational studies: a linear Support Vector Machine benchmark, fine-tuned RoBERTa and DistilBERT encoders, an explainable fuzzy logic and BiLSTM hybrid, a BERT and character-level CNN fusion model, and a large language model (LLM) evaluation that includes concept drift and adversarial attacks. From this review we motivate our planned approach: a compact DistilBERT model fused with a character-level CNN, evaluated not only on clean data but also on obfuscated and temporally shifted test sets, with the rate of wrongly blocked legitimate messages reported alongside accuracy and F1.
+\end{abstract}
+
+\begin{IEEEkeywords}
+SMS spam detection, text classification, transformers, character-level CNN, adversarial robustness, concept drift
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+SMS spam is any unsolicited junk message delivered to a mobile phone as a text message, while a legitimate message is conventionally called \emph{ham} \cite{almeida2011}. Beyond being a nuisance, spam is often the first step of \emph{smishing} (SMS phishing), in which a message lures the recipient to a malicious link or asks for personal or financial information \cite{hur2026}. Because SMS remains near universal on smartphones, an automatic filter that separates spam from ham is a direct defense for ordinary users and for mobile carriers.
+
+SMS spam filtering is harder than it first appears for four reasons. First, messages are very short, limited to 160 characters of the English alphabet, and full of abbreviations and slang, which leaves content-based filters with few features to work with \cite{almeida2011}. Second, the data are imbalanced: in the widely used SMS Spam Collection only 747 of 5,574 messages (13.4\%) are spam \cite{almeida2011}, so a trivial classifier that labels everything as ham already reaches about 87\% accuracy. Third, spammers deliberately obfuscate text with substitutions such as ``Fr33'', ``0ff3r'' and ``cAll n0w'' \cite{mishra2026}, and with spacing, inserted symbols, invisible characters and look-alike (homoglyph) characters \cite{hur2026}. These manipulations break word-level vocabularies and subword tokenizers. Fourth, spam exhibits \emph{concept drift}: the topics and wording of campaigns change over time, so a model trained on older messages can fail on newer ones \cite{hur2026}. Finally, the two error types do not cost the same. A missed spam is an annoyance, but a blocked ham, such as an emergency message or a one-time passcode, can be serious, so the false positive rate matters as much as headline accuracy \cite{almeida2011}.
+
+The field has moved from bag-of-words classifiers toward deep learning. Pretrained transformer encoders such as BERT \cite{devlin2019} learn contextual word representations and can be fine-tuned on a small labeled set; DistilBERT \cite{sanh2019} keeps most of BERT's language understanding with about 40\% fewer parameters, which suits fast filtering. Fine-tuned transformers now report accuracies above 99\% on SMS benchmarks \cite{atwe2025}. However, the same subword tokenization that gives these models their strength makes them sensitive to character-level manipulation: one recent study reports that an encoder model lost up to 23.1\% of its F1 score under spacing and combined character attacks \cite{hur2026}. Character-level convolutional networks \cite{zhang2015} take the opposite view of text, reading raw characters, and are naturally tolerant of misspellings but lack deep semantic context.
+
+Our project builds on this tension. We plan to combine a fine-tuned DistilBERT encoder with a lightweight character-level CNN, so that contextual meaning and character patterns are learned together, following the fusion idea of Mishra and Joshi \cite{mishra2026} in a smaller and faster backbone. Our main contribution is in evaluation rather than in raw clean-set accuracy: we will measure every model on (i) the clean SMS Spam Collection, (ii) an obfuscated copy of the test set built with the attack types described in \cite{hur2026}, and (iii) a newer, time-shifted spam corpus to expose drift. The remainder of this report reviews the studies that inform these choices.
+
+\section{Related Studies}
+
+\subsection{Linear SVM Benchmark: Almeida, G\'omez Hidalgo and Yamakami}
+
+Almeida \emph{et al.} \cite{almeida2011} addressed the shortage of public SMS spam data by assembling the SMS Spam Collection from Grumbletext, the NUS SMS Corpus, Caroline Tagg's thesis corpus and an earlier spam corpus, after removing near duplicates. The final set contains 4,827 ham and 747 spam messages. They trained several classical learners (Naive Bayes variants, linear SVM, k-nearest neighbors, C4.5, boosted trees, PART and others) on 30\% of the data and tested on the remaining 70\%, using two simple tokenizers without stemming or stop-word removal. Besides accuracy, they reported Spam Caught (SC, the recall on spam), Blocked Hams (BH, the share of legitimate messages wrongly filtered) and the Matthews correlation coefficient (MCC).
+
+\emph{Performance.} A linear SVM with their first tokenizer achieved the best MCC, 0.893, with 97.64\% accuracy, SC of 83.10\% and BH of only 0.18\%. The authors note that the top four methods were not statistically different and recommend the linear SVM as a baseline for future work.
+
+\emph{Analysis.} The study's lasting value is the dataset and the BH metric. Its limitation is visible in the SC figure: about one spam in six still got through, which shows that a sparse bag-of-words representation misses many spam messages even when its accuracy looks high. We therefore keep a TF-IDF linear SVM as our classical baseline and we report BH (equivalently, the false positive rate) for every model.
+
+\begin{table*}[t]
+\caption{Reported Results of the Reviewed Studies (Different Datasets and Protocols, Not Directly Comparable)}
+\label{tab:summary}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Study & Model & Dataset / split & Key reported result & Main limitation for our purpose \\
+\midrule
+Almeida \emph{et al.} \cite{almeida2011} & Linear SVM (token counts) & SMS Collection, 70\% test & Acc 97.64\%, SC 83.10\%, BH 0.18\% & Misses about 1 in 6 spam; clean data only \\
+Atwe \emph{et al.} \cite{atwe2025} & RoBERTa-base & super\_sms\_dataset & Acc 99.46\%, F1 99.43\% & Clean in-distribution splits; no FPR or robustness test \\
+ & DistilBERT & UCI SMS & Acc 98.83\%, F1 97.63\% & One training epoch \\
+Jasim \emph{et al.} \cite{jasim2026} & Fuzzy rules + BiLSTM & UCI SMS / ExAIS\_SMS & Acc 99.40\% / 95.8\%, F1 0.989 / 0.964 & Hand-made rules; static embeddings miss obfuscated words \\
+Mishra and Joshi \cite{mishra2026} & BERT + CharCNN & SMS Collection, 20\% val. & Acc 0.9928, F1 0.9732, AUC 0.9963 & No separate obfuscated test set; internal inconsistencies \\
+Hur \emph{et al.} \cite{hur2026} & Gemini-3 (prompted) & English, 10k balanced & Acc 0.9945, F1 0.9945 & About 1 s or more per message; API dependent \\
+ & GRU (trained) & Old to new (drift) & Acc 0.9807 to 0.6985 & Shows trained models degrade under drift \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Fine-Tuned Transformers versus Classical ML: Atwe \emph{et al.}}
+
+Atwe \emph{et al.} \cite{atwe2025} compared SVM, Random Forest and Naive Bayes with two fine-tuned transformer encoders, RoBERTa-base \cite{liu2019} and DistilBERT \cite{sanh2019}. They used two corpora: the UCI SMS Spam Collection and the larger super\_sms\_dataset, which contains 67,008 messages (40,830 ham and 26,178 spam) collected between 2012 and 2023. Classical models used vectorized text, while the transformers used their own tokenizers and were fine-tuned for one epoch with a learning rate of $10^{-5}$, weight decay 0.01 and batch size 32 on a T4 GPU. The authors also tested SMOTE oversampling for the classical models.
+
+\emph{Performance.} RoBERTa-base was the best model on both datasets, with 99.46\% accuracy and 99.43\% F1 on super\_sms\_dataset and 99.19\% accuracy and 98.17\% F1 on UCI. DistilBERT was a close second (99.41\%/99.39\% and 98.83\%/97.63\%). The best classical model, SVM, reached 98.38\% accuracy on both sets, but its F1 fell to 96.35\% on the imbalanced UCI set, and Naive Bayes fell to 90.48\%.
+
+\emph{Analysis.} This study shows that the gap between transformers and classical models is small in accuracy but larger in F1 on imbalanced data, and that DistilBERT gives up very little relative to RoBERTa. This supports our choice of DistilBERT as a faster backbone. The study evaluates only clean, in-distribution test splits, uses a single training epoch and reports only accuracy and F1, so it says nothing about robustness or false positive cost. Our evaluation is designed to fill exactly those gaps.
+
+\subsection{Explainable Fuzzy Logic and BiLSTM Hybrid: Jasim \emph{et al.}}
+
+Jasim \emph{et al.} \cite{jasim2026} targeted the opacity of neural spam filters. Their architecture runs two branches in parallel. A fuzzy logic branch scores linguistic cues such as urgency, financial incentive and URL presence with Gaussian membership functions (Low, Medium, High) and combines them with 23 manually designed IF-THEN rules; for example, high urgency together with a suspicious URL yields a spam likelihood of 0.92. A BiLSTM branch with 100-dimensional Word2Vec embeddings, 128 hidden units and token-level attention models word order. The two outputs are concatenated and passed to a small dense layer with a sigmoid output.
+
+\emph{Performance.} The model reached 99.40\% accuracy, 0.993 precision, 0.986 recall and 0.989 F1 on the UCI collection, and 95.8\% accuracy with 0.964 F1 on the more difficult ExAIS\_SMS dataset. Inference averaged 5.2 ms and 6.8 ms per message on the two datasets.
+
+\emph{Analysis.} The strength of this work is that every decision comes with a human-readable reason (which rules fired and which tokens received attention), which matters for a filter that may block real messages. Its limitations, stated by the authors, are that the rules are hand-crafted, the evaluation is English-only and binary, and static Word2Vec embeddings cannot represent unseen obfuscated words. We do not adopt fuzzy rules, but we borrow the idea of producing token-level evidence: we plan to inspect attention or attribution scores on misclassified obfuscated messages.
+
+\subsection{BERT and Character-Level CNN Fusion: Mishra and Joshi}
+
+Mishra and Joshi \cite{mishra2026} attacked the obfuscation problem directly. Their model runs a BERT-base-uncased stream over WordPiece tokens and, in parallel, a character stream in which 32-dimensional character embeddings pass through 1D convolutions with kernel widths 3, 4 and 5 (32 filters each). The pooled character features are compressed to 128 dimensions, linearly projected to BERT's 768-dimensional hidden space and added to the token representations; the [CLS] vector is then classified as spam or ham. Training used AdamW with a learning rate of $2\times10^{-5}$, 10\% warmup, batch size 32 and three epochs. Preprocessing deliberately kept spelling noise, emoticons and punctuation.
+
+\emph{Performance.} On a stratified 80/20 split of the SMS Spam Collection, the fusion model reported 0.9928 accuracy, 0.9732 precision, recall and F1, and 0.9963 AUC, ahead of TF-IDF logistic regression (0.9704 accuracy, 0.8755 F1), FastText (0.9776, 0.9117) and Kim's CNN \cite{kim2014} (0.9794, 0.9220).
+
+\emph{Analysis.} This is the study our approach builds on most directly. Its idea, that character features can repair what subword tokenization loses, is well motivated. Its evidence, however, is limited: results come from a single validation split of the clean dataset rather than from a dedicated obfuscated test set, and the paper is internally inconsistent (the abstract reports 92.8\% F1 while Table 2 reports 0.9732, and the text gives a 128-token limit while the hyperparameter table gives 64). The authors also acknowledge higher compute cost and unresolved homoglyph cases. We address these gaps by swapping BERT-base for DistilBERT to reduce cost, and by testing the robustness claim explicitly on perturbed messages.
+
+\subsection{Large Language Models, Drift and Attacks: Hur \emph{et al.}}
+
+Hur \emph{et al.} \cite{hur2026} asked whether general-purpose LLMs can replace trained spam classifiers. They benchmarked classical ML (Naive Bayes, KNN, XGBoost), recurrent networks (RNN, LSTM, GRU), transformer encoders and both commercial (GPT-5, Gemini-3, HCX-005) and open-weight (Llama, Qwen, EXAONE) LLMs on English and Korean SMS, using zero-shot, few-shot and chain-of-thought prompting. For English they used an older 5,572-message set and a newer balanced set of 10,000 messages. They also tested concept drift (train on old data, test on new) and seven adversarial manipulations, including spacing, character changes, insertion, swapping, invisible characters, homoglyphs and a combined attack.
+
+\emph{Performance.} On the newer English set, Gemini-3 reached 0.9945 accuracy and F1, GPT-5 0.9905 accuracy, and the best trained baselines were GRU (0.9830) and Flan-T5 (0.9849). Under drift, trained models collapsed: XGBoost fell from 0.9729 to 0.5985 accuracy and GRU from 0.9807 to 0.6985, while commercial LLMs stayed robust. Under character attacks, the encoder model lost up to 23.1\% F1. The cost is latency: mean zero-shot inference was about 1.33 s per message for GPT-5, compared with milliseconds for trained models.
+
+\emph{Analysis.} This is the most complete robustness study we reviewed, and it reframes the problem: clean accuracy is nearly saturated, while drift and obfuscation are where models differ. Its results also show that prompt design and decision thresholds change outcomes materially, and one entry in its summary table (the XGBoost false positive rate) is inconsistent with the reported precision, so individual values should be cited with care. For our project, per-message API calls to a commercial LLM are too slow and costly for carrier-scale filtering, so we treat LLMs as a reference point rather than as our model, and we reuse the paper's attack types and drift protocol to build our test sets.
+
+\subsection{Comparison and Implications for Our Approach}
+
+Table~\ref{tab:summary} summarizes the reported results. These numbers were obtained on different datasets, splits and protocols, so they must not be read as a head-to-head ranking. Three observations follow. First, on clean benchmark data almost every modern method exceeds 97\% accuracy, so further gains on that metric say little. Second, the two studies that stress-test models \cite{hur2026,mishra2026} show that subword-based encoders are vulnerable to character manipulation and that trained models degrade under drift. Third, false positives are reported inconsistently: only \cite{almeida2011} and \cite{hur2026} report BH or FPR, even though blocked ham is the costlier error.
+
+
+
+Our approach therefore builds on and deviates from the literature as follows. From \cite{almeida2011} we take the dataset, the linear SVM baseline and the BH metric. From \cite{atwe2025} we take a fine-tuned transformer as the main learner and choose DistilBERT for its speed. From \cite{mishra2026} we take the character-level CNN fusion, which we move onto the smaller backbone. From \cite{hur2026} we take the attack types and the drift protocol. We deviate from all five studies by making robustness the primary evaluation target: each model (SVM, plain DistilBERT and DistilBERT with CharCNN) will be trained once and then tested on clean, obfuscated and time-shifted data, reporting accuracy, precision, recall, F1 and false positive rate for each. Fig.~\ref{fig:approach} outlines the planned model.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.62cm, minimum width=2.6cm, inner sep=3pt},
+  arr/.style={-{Stealth[length=1.6mm]}}
+]
+\node[box, minimum width=4.6cm] (in) at (0,0) {Raw SMS text (noise kept)};
+\node[box] (wp) at (-1.65,-1.1) {WordPiece tokens};
+\node[box] (ch) at (1.65,-1.1) {Character IDs};
+\node[box] (db) at (-1.65,-2.2) {DistilBERT\\encoder (768-d)};
+\node[box] (cnn) at (1.65,-2.2) {CharCNN, kernels\\3, 4, 5 $\to$ 128-d};
+\node[box] (proj) at (1.65,-3.3) {Linear 128 $\to$ 768};
+\node[box, minimum width=4.6cm] (add) at (0,-4.4) {Add features, pool [CLS] vector};
+\node[box, minimum width=4.6cm] (out) at (0,-5.4) {Spam or ham (softmax)};
+\draw[arr] (in.south -| wp) -- (wp); \draw[arr] (in.south -| ch) -- (ch);
+\draw[arr] (wp) -- (db); \draw[arr] (ch) -- (cnn); \draw[arr] (cnn) -- (proj);
+\draw[arr] (db) -- (db |- add.north); \draw[arr] (proj) -- (proj |- add.north);
+\draw[arr] (add) -- (out);
+\end{tikzpicture}
+\caption{Planned DistilBERT and character-level CNN fusion model, adapted from the BERT-based design in \cite{mishra2026}.}
+\label{fig:approach}
+\end{figure}
+
+For reference, the metrics are defined from true and false positives and negatives (TP, TN, FP, FN), with spam as the positive class:
+\begin{align}
+\text{Precision} &= \frac{TP}{TP+FP}, \quad \text{Recall} = \frac{TP}{TP+FN},\\
+F_1 &= \frac{2\cdot\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}},\\
+\text{FPR} &= \frac{FP}{FP+TN}.
+\end{align}
+FPR is the fraction of ham that is wrongly blocked, which corresponds to BH in \cite{almeida2011}.
+
+\section{Conclusion}
+
+SMS spam detection on clean benchmark data is close to solved, with several reviewed methods above 99\% accuracy. The open problems are robustness to deliberate character-level obfuscation, stability under concept drift, and control of false positives, and only a minority of studies measure them. The reviewed work suggests that combining contextual transformer features with character-level features is a promising and affordable way to address the first problem. Our project will test that claim directly with a DistilBERT and CharCNN fusion model, compared against a linear SVM and a plain DistilBERT baseline on clean, obfuscated and time-shifted test sets.
+
+\begin{thebibliography}{00}
+\bibitem{almeida2011} T. A. Almeida, J. M. G\'omez Hidalgo, and A. Yamakami, ``Contributions to the study of SMS spam filtering: New collection and results,'' in \textit{Proc. 11th ACM Symp. Document Engineering (DocEng '11)}, 2011, pp. 259--262, doi: 10.1145/2034691.2034742.
+\bibitem{hur2026} M. Hur, S. Seo, J. Hwang, and M. Min, ``Are large language models effective for detecting spam messages?,'' \textit{Int. J. Inf. Secur.}, vol. 25, Art. no. 127, 2026, doi: 10.1007/s10207-026-01283-5.
+\bibitem{mishra2026} V. Mishra and D. Joshi, ``Noise-robust SMS spam classification using a hybrid BERT and character-level CNN architecture,'' \textit{Procedia Comput. Sci.}, vol. 282, pp. 2970--2977, 2026, doi: 10.1016/j.procs.2026.06.064.
+\bibitem{devlin2019} J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, ``BERT: Pre-training of deep bidirectional transformers for language understanding,'' in \textit{Proc. NAACL-HLT}, Minneapolis, MN, USA, 2019, pp. 4171--4186.
+\bibitem{sanh2019} V. Sanh, L. Debut, J. Chaumond, and T. Wolf, ``DistilBERT, a distilled version of BERT: Smaller, faster, cheaper and lighter,'' 2019, arXiv:1910.01108. [Online]. Available: https://arxiv.org/abs/1910.01108
+\bibitem{atwe2025} L. Atwe, M. Jazzar, A. Eleyan, and T. Bejaoui, ``A comparative study: Using machine learning and transformers model to identify spam in SMS,'' in \textit{Proc. Int. Conf. Smart Applications, Communications and Networking (SmartNets)}, 2025, doi: 10.1109/SmartNets65254.2025.11106848.
+\bibitem{zhang2015} X. Zhang, J. Zhao, and Y. LeCun, ``Character-level convolutional networks for text classification,'' in \textit{Proc. Advances in Neural Information Processing Systems (NeurIPS)}, 2015, pp. 649--657.
+\bibitem{liu2019} Y. Liu \textit{et al.}, ``RoBERTa: A robustly optimized BERT pretraining approach,'' 2019, arXiv:1907.11692. [Online]. Available: https://arxiv.org/abs/1907.11692
+\bibitem{jasim2026} A. K. Jasim, F. A. Al-Ibraheemi, and H. A. Alkaabi, ``Explainable AI for SMS spam filtering: A novel hybrid architecture combining fuzzy logic and bidirectional LSTM networks,'' \textit{Franklin Open}, vol. 14, Art. no. 100466, 2026, doi: 10.1016/j.fraope.2025.100466.
+\bibitem{kim2014} Y. Kim, ``Convolutional neural networks for sentence classification,'' in \textit{Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)}, Doha, Qatar, 2014, pp. 1746--1751.
+\end{thebibliography}
+
+\end{document}

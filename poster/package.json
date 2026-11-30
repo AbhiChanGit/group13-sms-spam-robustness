@@ -1,0 +1,5 @@
+{
+  "name": "group13-poster",
+  "private": true,
+  "dependencies": { "pptxgenjs": "^4.0.0" }
+}

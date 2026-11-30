@@ -1,0 +1,503 @@
+{
+ "table": [
+  {
+   "model": "nb_word",
+   "label": "Naive Bayes (words)",
+   "acc": 0.9807,
+   "f1": 0.9215,
+   "fpr": 0.0074,
+   "recall_clean": 0.898,
+   "train_s": 0.18,
+   "r_homoglyph": 0.6122,
+   "r_leet": 0.6122,
+   "r_separator": 0.5918,
+   "r_typo": 0.6531,
+   "r_mixed": 0.5918,
+   "adaptive8": 0.3977,
+   "adaptive_edits": 4.4,
+   "cpu_ms": 0.51,
+   "size_mb": 0.3
+  },
+  {
+   "model": "lr_word",
+   "label": "LogReg (words)",
+   "acc": 0.982,
+   "f1": 0.9271,
+   "fpr": 0.0074,
+   "recall_clean": 0.9082,
+   "train_s": 0.41,
+   "r_homoglyph": 0.5612,
+   "r_leet": 0.551,
+   "r_separator": 0.5204,
+   "r_typo": 0.449,
+   "r_mixed": 0.5306,
+   "adaptive8": 0.5843,
+   "adaptive_edits": 5.23,
+   "cpu_ms": 0.88,
+   "size_mb": 1.2
+  },
+  {
+   "model": "svm_word",
+   "label": "SVM (words)",
+   "acc": 0.9832,
+   "f1": 0.9305,
+   "fpr": 0.0029,
+   "recall_clean": 0.8878,
+   "train_s": 0.3,
+   "r_homoglyph": 0.551,
+   "r_leet": 0.5408,
+   "r_separator": 0.4796,
+   "r_typo": 0.3878,
+   "r_mixed": 0.5102,
+   "adaptive8": 0.6667,
+   "adaptive_edits": 5.5,
+   "cpu_ms": 0.9,
+   "size_mb": 1.2
+  },
+  {
+   "model": "svm_char",
+   "label": "SVM (char n-grams)",
+   "acc": 0.9923,
+   "f1": 0.9688,
+   "fpr": 0.0015,
+   "recall_clean": 0.949,
+   "train_s": 0.89,
+   "r_homoglyph": 0.8673,
+   "r_leet": 0.9592,
+   "r_separator": 0.4694,
+   "r_typo": 0.8878,
+   "r_mixed": 0.8469,
+   "adaptive8": 0.3656,
+   "adaptive_edits": 4.74,
+   "cpu_ms": 1.05,
+   "size_mb": 0.8
+  },
+  {
+   "model": "svm_word_norm",
+   "label": "SVM (words) + norm",
+   "acc": 0.9832,
+   "f1": 0.9305,
+   "fpr": 0.0029,
+   "recall_clean": 0.8878,
+   "train_s": 0.38,
+   "r_homoglyph": 0.8878,
+   "r_leet": 0.8061,
+   "r_separator": 0.8673,
+   "r_typo": 0.3878,
+   "r_mixed": 0.8265,
+   "adaptive8": 0.6437,
+   "adaptive_edits": 5.55,
+   "cpu_ms": 0.94,
+   "size_mb": 1.2
+  },
+  {
+   "model": "svm_char_norm",
+   "label": "SVM (char) + norm",
+   "acc": 0.9923,
+   "f1": 0.9688,
+   "fpr": 0.0015,
+   "recall_clean": 0.949,
+   "train_s": 1.03,
+   "r_homoglyph": 0.949,
+   "r_leet": 0.949,
+   "r_separator": 0.9388,
+   "r_typo": 0.8878,
+   "r_mixed": 0.9388,
+   "adaptive8": 0.172,
+   "adaptive_edits": 4.5,
+   "cpu_ms": 1.17,
+   "size_mb": 0.8
+  },
+  {
+   "model": "charcnn",
+   "label": "CharCNN",
+   "acc": 0.9845,
+   "f1": 0.9381,
+   "fpr": 0.0074,
+   "recall_clean": 0.9286,
+   "train_s": 23.9,
+   "r_homoglyph": 0.9184,
+   "r_leet": 1.0,
+   "r_separator": 0.8469,
+   "r_typo": 0.9286,
+   "r_mixed": 0.9694,
+   "adaptive8": 0.1319,
+   "adaptive_edits": 3.33,
+   "cpu_ms": 0.98,
+   "size_mb": 0.4
+  },
+  {
+   "model": "charcnn_aug",
+   "label": "CharCNN + aug",
+   "acc": 0.9845,
+   "f1": 0.9381,
+   "fpr": 0.0074,
+   "recall_clean": 0.9286,
+   "train_s": 26.7,
+   "r_homoglyph": 0.9388,
+   "r_leet": 1.0,
+   "r_separator": 0.9694,
+   "r_typo": 0.9184,
+   "r_mixed": 0.9796,
+   "adaptive8": 0.0989,
+   "adaptive_edits": 4.67,
+   "cpu_ms": 1.06,
+   "size_mb": 0.4
+  },
+  {
+   "model": "distilbert",
+   "label": "DistilBERT",
+   "acc": 0.9936,
+   "f1": 0.9741,
+   "fpr": 0.0015,
+   "recall_clean": 0.9592,
+   "train_s": 50.5,
+   "r_homoglyph": 0.3265,
+   "r_leet": 1.0,
+   "r_separator": 0.2653,
+   "r_typo": 0.5816,
+   "r_mixed": 0.7653,
+   "adaptive8": 0.6596,
+   "adaptive_edits": 4.98,
+   "cpu_ms": 26.86,
+   "size_mb": 265.5
+  },
+  {
+   "model": "distilbert_aug",
+   "label": "DistilBERT + aug",
+   "acc": 0.9923,
+   "f1": 0.9684,
+   "fpr": 0.0,
+   "recall_clean": 0.9388,
+   "train_s": 55.7,
+   "r_homoglyph": 1.0,
+   "r_leet": 1.0,
+   "r_separator": 1.0,
+   "r_typo": 0.6837,
+   "r_mixed": 1.0,
+   "adaptive8": 0.3587,
+   "adaptive_edits": 4.36,
+   "cpu_ms": 26.43,
+   "size_mb": 265.5
+  },
+  {
+   "model": "distilbert_norm",
+   "label": "DistilBERT + norm",
+   "acc": 0.991,
+   "f1": 0.9634,
+   "fpr": 0.0015,
+   "recall_clean": 0.9388,
+   "train_s": 848.0,
+   "r_homoglyph": 0.9388,
+   "r_leet": 0.9898,
+   "r_separator": 0.949,
+   "r_typo": 0.6327,
+   "r_mixed": 0.9796,
+   "adaptive8": 0.2935,
+   "adaptive_edits": 4.22,
+   "cpu_ms": 26.71,
+   "size_mb": 265.5
+  },
+  {
+   "model": "distilbert_aug_norm",
+   "label": "DistilBERT + aug + norm",
+   "acc": 0.9936,
+   "f1": 0.9741,
+   "fpr": 0.0015,
+   "recall_clean": 0.9592,
+   "train_s": 51.7,
+   "r_homoglyph": 0.9592,
+   "r_leet": 1.0,
+   "r_separator": 0.9694,
+   "r_typo": 0.9592,
+   "r_mixed": 0.9898,
+   "adaptive8": 0.117,
+   "adaptive_edits": 4.36,
+   "cpu_ms": 26.37,
+   "size_mb": 265.5
+  },
+  {
+   "model": "fusion",
+   "label": "DistilBERT+CharCNN fusion",
+   "acc": 0.9923,
+   "f1": 0.9688,
+   "fpr": 0.0015,
+   "recall_clean": 0.949,
+   "train_s": 55.6,
+   "r_homoglyph": 0.1735,
+   "r_leet": 1.0,
+   "r_separator": 0.1224,
+   "r_typo": 0.4082,
+   "r_mixed": 0.4592,
+   "adaptive8": 0.7742,
+   "adaptive_edits": 5.22,
+   "cpu_ms": 27.77,
+   "size_mb": 266.3
+  },
+  {
+   "model": "fusion_aug",
+   "label": "Fusion + aug",
+   "acc": 0.9897,
+   "f1": 0.9574,
+   "fpr": 0.0,
+   "recall_clean": 0.9184,
+   "train_s": 56.7,
+   "r_homoglyph": 0.9898,
+   "r_leet": 1.0,
+   "r_separator": 1.0,
+   "r_typo": 0.6327,
+   "r_mixed": 0.9898,
+   "adaptive8": 0.4778,
+   "adaptive_edits": 4.4,
+   "cpu_ms": 27.72,
+   "size_mb": 266.3
+  }
+ ],
+ "curves": {
+  "nb_word": {
+   "label": "Naive Bayes (words)",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.898,
+    0.898,
+    0.8878,
+    0.8367,
+    0.6122
+   ]
+  },
+  "lr_word": {
+   "label": "LogReg (words)",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.9082,
+    0.9082,
+    0.898,
+    0.8367,
+    0.5612
+   ]
+  },
+  "svm_word": {
+   "label": "SVM (words)",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.8878,
+    0.8878,
+    0.898,
+    0.8367,
+    0.551
+   ]
+  },
+  "svm_char": {
+   "label": "SVM (char n-grams)",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.949,
+    0.9388,
+    0.9388,
+    0.9286,
+    0.8673
+   ]
+  },
+  "svm_word_norm": {
+   "label": "SVM (words) + norm",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.8878,
+    0.8878,
+    0.8878,
+    0.8878,
+    0.8878
+   ]
+  },
+  "svm_char_norm": {
+   "label": "SVM (char) + norm",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.949,
+    0.949,
+    0.949,
+    0.949,
+    0.949
+   ]
+  },
+  "charcnn": {
+   "label": "CharCNN",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.9286,
+    0.9286,
+    0.9286,
+    0.9286,
+    0.9184
+   ]
+  },
+  "charcnn_aug": {
+   "label": "CharCNN + aug",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.9286,
+    0.9286,
+    0.9286,
+    0.9286,
+    0.9388
+   ]
+  },
+  "distilbert": {
+   "label": "DistilBERT",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.9592,
+    0.9082,
+    0.8163,
+    0.7143,
+    0.3265
+   ]
+  },
+  "distilbert_aug": {
+   "label": "DistilBERT + aug",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.9388,
+    0.9388,
+    0.9796,
+    1.0,
+    1.0
+   ]
+  },
+  "distilbert_norm": {
+   "label": "DistilBERT + norm",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.9388,
+    0.9388,
+    0.9388,
+    0.9388,
+    0.9388
+   ]
+  },
+  "distilbert_aug_norm": {
+   "label": "DistilBERT + aug + norm",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.9592,
+    0.9592,
+    0.9592,
+    0.9592,
+    0.9592
+   ]
+  },
+  "fusion": {
+   "label": "DistilBERT+CharCNN fusion",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.949,
+    0.898,
+    0.8571,
+    0.7041,
+    0.1735
+   ]
+  },
+  "fusion_aug": {
+   "label": "Fusion + aug",
+   "x": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "recall": [
+    0.9184,
+    0.9286,
+    0.9388,
+    0.9592,
+    0.9898
+   ]
+  }
+ },
+ "examples": {
+  "homoglyph": "WINNΕR!! Yоu hаve won a FREE prіze. Сall now to claim yоur cash reward",
+  "leet": "WINNER!! Y0u h4v3 won a FREE prize. Call now to c141m y0ur c45h r3w4rd",
+  "separator": "W.I.N.N.E.R!! You h-a-v-e won a F-R-E-E p*r*i*z*e. C.a.l.l n o w to claim your cash reward",
+  "typo": "WWINNER!! You have wn a FREE prize. Calll onw to claim your csah rewrad",
+  "original": "WINNER!! You have won a FREE prize. Call now to claim your cash reward"
+ }
+}

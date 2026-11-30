@@ -1,0 +1,80 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'model': 'charcnn_aug', 'spam_caught_clean': 91, 'spam_total': 98, 'avg_queries': 453.5, 'success_at_1': 0.022, 'success_at_2': 0.022, 'success_at_3': 0.022, 'success_at_4': 0.044, 'success_at_5': 0.0549, 'success_at_6': 0.0769, 'success_at_7': 0.0879, 'success_at_8': 0.0989, 'avg_edits_when_success': 4.67}
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 4810.20it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{'model': 'distilbert', 'spam_caught_clean': 94, 'spam_total': 98, 'avg_queries': 390.0, 'success_at_1': 0.0745, 'success_at_2': 0.1596, 'success_at_3': 0.2128, 'success_at_4': 0.266, 'success_at_5': 0.3298, 'success_at_6': 0.4255, 'success_at_7': 0.5213, 'success_at_8': 0.6596, 'avg_edits_when_success': 4.98}
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 3934.55it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{'model': 'distilbert_aug', 'spam_caught_clean': 92, 'spam_total': 98, 'avg_queries': 448.3, 'success_at_1': 0.0326, 'success_at_2': 0.0761, 'success_at_3': 0.1522, 'success_at_4': 0.2283, 'success_at_5': 0.2391, 'success_at_6': 0.2717, 'success_at_7': 0.3043, 'success_at_8': 0.3587, 'avg_edits_when_success': 4.36}
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 5222.19it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{'model': 'distilbert_norm', 'spam_caught_clean': 92, 'spam_total': 98, 'avg_queries': 476.4, 'success_at_1': 0.0109, 'success_at_2': 0.0978, 'success_at_3': 0.1522, 'success_at_4': 0.1522, 'success_at_5': 0.1957, 'success_at_6': 0.2283, 'success_at_7': 0.2717, 'success_at_8': 0.2935, 'avg_edits_when_success': 4.22}
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 3900.66it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{'model': 'distilbert_aug_norm', 'spam_caught_clean': 94, 'spam_total': 98, 'avg_queries': 504.8, 'success_at_1': 0.0106, 'success_at_2': 0.0213, 'success_at_3': 0.0532, 'success_at_4': 0.0532, 'success_at_5': 0.0851, 'success_at_6': 0.0957, 'success_at_7': 0.1064, 'success_at_8': 0.117, 'avg_edits_when_success': 4.36}
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 3926.11it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{'model': 'fusion', 'spam_caught_clean': 93, 'spam_total': 98, 'avg_queries': 375.4, 'success_at_1': 0.043, 'success_at_2': 0.1183, 'success_at_3': 0.2258, 'success_at_4': 0.2473, 'success_at_5': 0.4086, 'success_at_6': 0.4624, 'success_at_7': 0.6452, 'success_at_8': 0.7742, 'avg_edits_when_success': 5.22}
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 3864.69it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+{'model': 'fusion_aug', 'spam_caught_clean': 90, 'spam_total': 98, 'avg_queries': 420.6, 'success_at_1': 0.0556, 'success_at_2': 0.1778, 'success_at_3': 0.2111, 'success_at_4': 0.2667, 'success_at_5': 0.2889, 'success_at_6': 0.3444, 'success_at_7': 0.3778, 'success_at_8': 0.4778, 'avg_edits_when_success': 4.4}

@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|##########| 100/100 [00:00<00:00, 4309.98it/s]
+[1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[fusion_aug] epoch 1/4 loss 0.0869 val f1 0.9171 fpr 0.0192
+[fusion_aug] epoch 2/4 loss 0.0232 val f1 0.9574 fpr 0.0000
+[fusion_aug] epoch 3/4 loss 0.0114 val f1 0.9347 fpr 0.0118
+[fusion_aug] epoch 4/4 loss 0.0096 val f1 0.9347 fpr 0.0118
+{'model': 'fusion_aug', 'split': 'test', 'train_seconds': 56.7, 'accuracy': 0.9897, 'precision': 1.0, 'recall': 0.9184, 'f1': 0.9574, 'fpr': 0.0}

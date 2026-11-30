@@ -1,0 +1,12 @@
+weights/
+__pycache__/
+*.pyc
+node_modules/
+poster/tmp.pptx
+~$*
+# course materials and third-party papers: not ours to redistribute
+Research Papers/
+Instructions/
+Submission.pdf
+data/raw/*.zip
+Final_Report/*.zip
