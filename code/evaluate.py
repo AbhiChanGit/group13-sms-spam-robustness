@@ -5,6 +5,11 @@ For each model, attack and strength, the spam in the TEST split is obfuscated
 
     python code/evaluate.py                # all models found in weights/
     python code/evaluate.py svm_char distilbert
+    python code/evaluate.py --test data/drift/mendeley.csv   # clean scores on another dataset
+
+--test takes any CSV with columns text,y (y=1 spam). It writes
+results/external_<file name>.csv with clean metrics for every model (no attacks):
+this is the concept-drift test.
 
 Outputs results/robustness.csv and results/robustness_<attack>.png.
 """
@@ -69,8 +74,24 @@ def plot(df):
         plt.close(fig)
 
 
+def external(path, names):
+    df = pd.read_csv(path, keep_default_na=False)
+    X, y = df["text"].astype(str).tolist(), df["y"].astype(int).to_numpy()
+    rows = [{"model": n, "dataset": os.path.basename(path), "n": len(y), "spam": int(y.sum()),
+             **{k: round(v, 4) for k, v in metrics(y, Scorer(n).predict(X)).items()}} for n in names]
+    out = pd.DataFrame(rows)
+    out.to_csv(os.path.join(RESULTS, f"external_{os.path.splitext(os.path.basename(path))[0]}.csv"), index=False)
+    print(out.to_string(index=False))
+
+
 def main():
-    names = sys.argv[1:] or all_model_names()
+    args = sys.argv[1:]
+    if "--test" in args:
+        i = args.index("--test")
+        path = args[i + 1]
+        names = args[:i] + args[i + 2:] or all_model_names()
+        return external(path, names)
+    names = args or all_model_names()
     Xte, yte = load_split("test")
     path = os.path.join(RESULTS, "robustness.csv")
     old = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame(columns=["model"])

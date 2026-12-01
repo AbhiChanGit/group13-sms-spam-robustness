@@ -4,6 +4,8 @@ Group 13, Deep Learning (001), Fall 2026, University of Cincinnati.
 
 SMS spam detection on the clean UCI benchmark is close to solved: a linear SVM on character n-grams reaches 99.2% accuracy after under a second of training. This project asks what happens when spammers obfuscate their messages. We measure how far 14 classical and neural models fall under character-level obfuscation and an adaptive black-box attack, and which defenses recover robustness at what cost in blocked ham, latency and model size.
 
+Start here: `CLAUDE.md` (rules), `ACTION_PLAN.md` (done and left), `TEAM_MESSAGE.md` (tasks), `poster/PRESENTER_NOTES.md` (how to present).
+
 ## Layout
 
 | Path | What |
@@ -32,7 +34,9 @@ pip install torch transformers scikit-learn pandas matplotlib joblib
 python code/common.py                                  # split
 python code/baselines.py                               # ~5 s
 python code/neural.py --model charcnn                  # also: distilbert, fusion; add --aug and/or --norm
+                                                       # --seed N (extra seeds), --aug --exclude TRICK (held-out trick)
 python code/evaluate.py                                # robustness.csv, robustness_summary.csv, plots
+python code/evaluate.py --test data/drift/x.csv        # clean scores on another dataset (drift)
 python code/adaptive.py                                # adaptive.csv, adaptive_examples.csv
 python code/latency.py                                 # latency.csv
 python code/poster_data.py                             # poster numbers

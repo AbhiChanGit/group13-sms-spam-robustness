@@ -13,6 +13,8 @@ Flags
     python code/neural.py --model distilbert
     python code/neural.py --model distilbert --aug
     python code/neural.py --model fusion --aug --norm
+    python code/neural.py --model distilbert --aug --exclude homoglyph   # held-out trick
+    python code/neural.py --model distilbert --seed 1                    # extra seed
 
 Saves weights/<run>.pt and appends clean val/test scores to results/clean_neural.csv.
 Load a trained model for evaluation with load_model(run_name).
@@ -144,13 +146,15 @@ class Wrapped:
         return (self.predict_proba(texts) >= 0.5).astype(int)
 
 
-def augment(texts, labels, epoch):
-    """Defense 2: obfuscate half of the spam with a random attack at strength 0.1-0.5."""
+def augment(texts, labels, epoch, tricks=None):
+    """Defense 2: obfuscate half of the spam with a random attack at strength 0.1-0.5.
+    `tricks` limits which attacks are used (for the held-out-trick experiment)."""
+    tricks = tricks or list(ATTACKS)
     rng = random.Random(1000 + epoch)
     out = []
     for t, y in zip(texts, labels):
         if y == 1 and rng.random() < 0.5:
-            t = perturb(t, rng.choice(list(ATTACKS)), rng.choice([0.1, 0.25, 0.5]), seed=f"train{epoch}")
+            t = perturb(t, rng.choice(tricks), rng.choice([0.1, 0.25, 0.5]), seed=f"train{epoch}")
         out.append(t)
     return out
 
@@ -172,9 +176,16 @@ def main():
     ap.add_argument("--aug", action="store_true")
     ap.add_argument("--norm", action="store_true")
     ap.add_argument("--epochs", type=int, default=None)
+    ap.add_argument("--seed", type=int, default=42, help="random seed; non-default seeds add _s<seed> to the run name")
+    ap.add_argument("--exclude", choices=list(ATTACKS), default=None,
+                    help="with --aug: leave this trick out of training (held-out-trick experiment)")
     args = ap.parse_args()
-    run = args.model + ("_aug" if args.aug else "") + ("_norm" if args.norm else "")
-    set_seed()
+    if args.exclude and not args.aug:
+        ap.error("--exclude only makes sense with --aug")
+    run = (args.model + ("_aug" if args.aug else "") + (f"_no{args.exclude}" if args.exclude else "")
+           + ("_norm" if args.norm else "") + (f"_s{args.seed}" if args.seed != 42 else ""))
+    tricks = [a for a in ATTACKS if a != args.exclude]
+    set_seed(args.seed)
 
     Xtr, ytr = load_split("train")
     Xva, yva = load_split("val")
@@ -196,7 +207,7 @@ def main():
     best_f1, best_state, t0 = -1, None, time.perf_counter()
     for ep in range(epochs):
         model.train()
-        texts = augment(Xtr, ytr, ep) if args.aug else list(Xtr)
+        texts = augment(Xtr, ytr, ep, tricks) if args.aug else list(Xtr)
         order = np.random.permutation(len(texts))
         total = 0.0
         for i in range(0, len(order), bs):
@@ -219,7 +230,8 @@ def main():
     train_s = time.perf_counter() - t0
     model.load_state_dict(best_state)
     torch.save(best_state, os.path.join(WEIGHTS, f"{run}.pt"))
-    json.dump({"model": args.model, "aug": args.aug, "norm": args.norm, "epochs": epochs},
+    json.dump({"model": args.model, "aug": args.aug, "norm": args.norm, "epochs": epochs,
+               "seed": args.seed, "exclude": args.exclude},
               open(os.path.join(WEIGHTS, f"{run}.json"), "w"))
 
     rows = []
