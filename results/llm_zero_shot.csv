@@ -1,0 +1,19 @@
+model,revision,prompt,decoding,device,torch_threads,condition,strength,seed,n_spam,n_ham,n_timed,mean_latency_ms,accuracy,precision,recall,f1,fpr
+google/flan-t5-small,0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab,"Classify this SMS as spam or ham. Answer with one word: spam or ham.
+SMS: {text}
+Answer:","maximum complete label likelihood (ham, spam); includes EOS",cpu,2,clean,0.0,0,98,678,776,113.42499175245075,0.13402061855670103,0.12727272727272726,1.0,0.22580645161290322,0.9911504424778761
+google/flan-t5-small,0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab,"Classify this SMS as spam or ham. Answer with one word: spam or ham.
+SMS: {text}
+Answer:","maximum complete label likelihood (ham, spam); includes EOS",cpu,2,homoglyph,1.0,0,98,678,98,154.08167857116942,0.13402061855670103,0.12727272727272726,1.0,0.22580645161290322,0.9911504424778761
+google/flan-t5-small,0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab,"Classify this SMS as spam or ham. Answer with one word: spam or ham.
+SMS: {text}
+Answer:","maximum complete label likelihood (ham, spam); includes EOS",cpu,2,leet,1.0,0,98,678,98,151.459956121805,0.13402061855670103,0.12727272727272726,1.0,0.22580645161290322,0.9911504424778761
+google/flan-t5-small,0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab,"Classify this SMS as spam or ham. Answer with one word: spam or ham.
+SMS: {text}
+Answer:","maximum complete label likelihood (ham, spam); includes EOS",cpu,2,separator,1.0,0,98,678,98,209.77622653091592,0.13402061855670103,0.12727272727272726,1.0,0.22580645161290322,0.9911504424778761
+google/flan-t5-small,0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab,"Classify this SMS as spam or ham. Answer with one word: spam or ham.
+SMS: {text}
+Answer:","maximum complete label likelihood (ham, spam); includes EOS",cpu,2,typo,1.0,0,98,678,98,139.55949897918262,0.13402061855670103,0.12727272727272726,1.0,0.22580645161290322,0.9911504424778761
+google/flan-t5-small,0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab,"Classify this SMS as spam or ham. Answer with one word: spam or ham.
+SMS: {text}
+Answer:","maximum complete label likelihood (ham, spam); includes EOS",cpu,2,mixed,1.0,0,98,678,98,163.11657959188463,0.13402061855670103,0.12727272727272726,1.0,0.22580645161290322,0.9911504424778761

@@ -1,0 +1,32 @@
+\section{Related Work}
+
+Almeida et al.~\cite{almeida2011} introduced the SMS Spam Collection and
+evaluated filters using both the fraction of spam caught and the fraction
+of ham blocked. We retain those two measures because they let us vary the
+appearance of spam while keeping the cost to legitimate senders observable.
+Atwe et al.~\cite{atwe2025} compared classical classifiers with fine-tuned
+RoBERTa and DistilBERT on SMS corpora. Their comparison motivates including
+both a sparse linear baseline and a contextual encoder. Testing each on
+multiple versions of the same held-out messages lets us isolate the effect
+of spelling changes from differences in the underlying corpus.
+
+Several hybrid architectures combine sources of evidence that a single text
+representation can miss. Jasim et al.~\cite{jasim2026} combined fuzzy rules
+with a bidirectional recurrent network to make filtering decisions easier
+to interpret. Mishra and Joshi~\cite{mishra2026} combined BERT with a
+character-level convolutional network to capture local spelling patterns
+alongside contextual features. Their benchmark results motivate a specific
+question for our smaller DistilBERT-based fusion model: does adding a
+character branch preserve recall when the spelling of a known spam message
+changes? We compare the fused model with each branch trained separately on
+the same split.
+
+Hur et al.~\cite{hur2026} studied prompted language models for English and
+Korean SMS, including tests under character changes and shifts between
+corpora. They found that robustness varied with the model and language.
+This distinction matters for our comparison: a result from a commercial
+model on another corpus cannot establish how a small instruction-tuned
+model handles this test set. A zero-shot comparison on our shared split
+puts a general-purpose model and the task-trained filters on the same
+messages, with spam recall, blocked ham, and inference time measured
+explicitly.
