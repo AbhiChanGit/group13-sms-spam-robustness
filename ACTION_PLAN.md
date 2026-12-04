@@ -57,7 +57,7 @@ Claimed contributions:
 
 ### Before the poster (tonight, Nov 30)
 
-- [ ] Abhishek: send the email to the professor (below)
+- [x] Abhishek: send the email to the professor (below)
 - [ ] Abhishek: paste `TEAM_MESSAGE.md` into the group chat, add teammates to the GitHub repo
 - [ ] Everyone: read the poster, send corrections tonight
 - [ ] Everyone: prepare their 2 minute panel (see `poster/PRESENTER_NOTES.md`)
