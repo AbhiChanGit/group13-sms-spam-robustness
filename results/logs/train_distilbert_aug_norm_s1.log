@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 23/100 [00:00<00:00, 222.73it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 950.04it/s]
+[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[distilbert_aug_norm_s1] epoch 1/4 loss 0.0894 val f1 0.9583 fpr 0.0029
+[distilbert_aug_norm_s1] epoch 2/4 loss 0.0202 val f1 0.9468 fpr 0.0015
+[distilbert_aug_norm_s1] epoch 3/4 loss 0.0130 val f1 0.9579 fpr 0.0015
+[distilbert_aug_norm_s1] epoch 4/4 loss 0.0081 val f1 0.9179 fpr 0.0206
+{'model': 'distilbert_aug_norm_s1', 'split': 'test', 'train_seconds': 114.8, 'accuracy': 0.991, 'precision': 1.0, 'recall': 0.9286, 'f1': 0.963, 'fpr': 0.0}

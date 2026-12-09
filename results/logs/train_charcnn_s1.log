@@ -1,0 +1,16 @@
+[charcnn_s1] epoch 1/15 loss 0.2687 val f1 0.8995 fpr 0.0088
+[charcnn_s1] epoch 2/15 loss 0.0767 val f1 0.9529 fpr 0.0029
+[charcnn_s1] epoch 3/15 loss 0.0523 val f1 0.9524 fpr 0.0015
+[charcnn_s1] epoch 4/15 loss 0.0441 val f1 0.9360 fpr 0.0147
+[charcnn_s1] epoch 5/15 loss 0.0286 val f1 0.9637 fpr 0.0029
+[charcnn_s1] epoch 6/15 loss 0.0233 val f1 0.9519 fpr 0.0000
+[charcnn_s1] epoch 7/15 loss 0.0177 val f1 0.9688 fpr 0.0015
+[charcnn_s1] epoch 8/15 loss 0.0220 val f1 0.9524 fpr 0.0015
+[charcnn_s1] epoch 9/15 loss 0.0129 val f1 0.9634 fpr 0.0015
+[charcnn_s1] epoch 10/15 loss 0.0129 val f1 0.9741 fpr 0.0015
+[charcnn_s1] epoch 11/15 loss 0.0070 val f1 0.9641 fpr 0.0044
+[charcnn_s1] epoch 12/15 loss 0.0059 val f1 0.9524 fpr 0.0015
+[charcnn_s1] epoch 13/15 loss 0.0137 val f1 0.9691 fpr 0.0029
+[charcnn_s1] epoch 14/15 loss 0.0101 val f1 0.9290 fpr 0.0000
+[charcnn_s1] epoch 15/15 loss 0.0096 val f1 0.9694 fpr 0.0044
+{'model': 'charcnn_s1', 'split': 'test', 'train_seconds': 11.1, 'accuracy': 0.9871, 'precision': 0.9681, 'recall': 0.9286, 'f1': 0.9479, 'fpr': 0.0044}
