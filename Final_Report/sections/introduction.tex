@@ -10,11 +10,13 @@ caught can be easy to overlook.
 Character changes pose a particular test for text classifiers. A reader may
 recognize a familiar word when one of its letters is replaced by a look-alike
 from another alphabet. A tokenizer can assign that spelling a different
-sequence of tokens. In our experiments, a fine-tuned DistilBERT classifier
-caught 95.9\% of the original test spam. On the same messages with full-strength
-look-alike substitutions, it caught 32.7\%. The labels and the legitimate
-messages were identical in the two evaluations.
-% Source: results/robustness.csv, distilbert/homoglyph, strengths 0.0 and 1.0.
+sequence of tokens. We trained a DistilBERT classifier five times, each with a
+different random seed. These runs caught 92.9\% to 95.9\% of the original test
+spam. On the same messages with full-strength look-alike substitutions, they
+caught only 27\% to 73\%. The labels and the legitimate messages were identical
+in the two evaluations.
+% Source: results/seed_runs.csv, base=distilbert, clean_recall and
+% recall_homoglyph, min and max over seeds 42 and 1-4.
 
 We ask which representations and defenses preserve spam recall as the text
 changes, and what those defenses cost. We compare word- and character-based
