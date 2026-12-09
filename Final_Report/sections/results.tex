@@ -155,4 +155,20 @@ larger than the normalized character SVM.
 % TODO (Sami, Task 2): held-out tricks subsection from results/heldout_tricks.csv.
 % TODO (Aakash, Task 1): concept-drift subsection from results/external_<name>.csv,
 %   or a sentence moving drift to Future Work.
-% TODO (Muslim, PR #1): LLM zero-shot baseline from results/llm_zero_shot.csv once merged.
+\subsection{Zero-Shot Language Model Baseline}
+\label{sec:res-llm}
+
+We also tested a general-purpose model that was not trained on our data.
+FLAN-T5-small ran locally on a CPU with the prompt ``Classify this SMS as spam
+or ham. Answer with one word: spam or ham.'', followed by the message. We took
+whichever of the two labels the model scored as more likely. It caught all 98
+spam messages, both clean and under all five tricks, but it also flagged 672 of
+the 678 clean ham messages (99.1\% FPR), for a clean accuracy of 13.4\%. Its
+100\% recall therefore comes from calling almost every message spam and is not
+evidence of robustness. This result covers one small model and one prompt, so
+it does not show how larger language models would behave. Mean latency on clean
+messages was 113~ms with two CPU threads. It was measured separately from the
+latencies in Table~\ref{tab:adaptive} and is not directly comparable with them.
+% Source: results/llm_zero_shot.csv (google/flan-t5-small, revision 0fc9ddf;
+% recall, fpr, accuracy, mean_latency_ms for condition=clean); script:
+% code/llm_zero_shot.py; per-message: results/llm_zero_shot_predictions.csv.
