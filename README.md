@@ -100,6 +100,24 @@ From a final-report main file in `Final_Report/`, include
 The Results section includes its own tables and held-out-tricks subsection.
 Regenerate the four numeric tables with `python code/report_tables.py`.
 
+### Results review and held-out-tricks status
+
+**The Results review and held-out subsection draft are added; the held-out
+experiment and numerical findings are not complete.**
+
+- Reviewed `results.tex` and corrected statistical and causal overclaims,
+  including treating small differences as automatically noise and presenting
+  the digit-cue explanation for leetspeak as proven.
+- Added `heldout_tricks.tex` and included it from `results.tex`. It describes
+  withholding one trick during augmentation, testing on that excluded trick,
+  and comparing recall with the all-tricks baseline.
+- Added guidance for interpreting recall differences and a clearly labeled
+  **Pending results---Sami** placeholder. The subsection makes no empirical
+  claim that augmentation generalizes to unseen tricks.
+- Checked all five available GitHub branches and all three pull requests on
+  December 9, 2026; no held-out-trick measurements were found. No held-out
+  training or evaluation was run as part of this report update.
+
 To finish the held-out study, follow Task 2 in `TEAM_MESSAGE.md`: train
 `distilbert --aug --exclude <trick>` for each of `homoglyph`, `leet`,
 `separator` and `typo`, evaluate those runs alongside `distilbert_aug`, and
