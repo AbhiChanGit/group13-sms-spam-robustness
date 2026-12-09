@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS attack explorer · Group 13</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#182a3d;background:#f1f5f8}
+*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:32px 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:32px;letter-spacing:-1px;margin:5px 0}h2{font-size:19px;margin:0 0 12px}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:#087e83}p{margin:8px 0 16px}.muted{color:#526477;font-size:14px}
+.notice{background:#fff5d9;border-left:4px solid #b67b00;padding:14px 18px;margin:20px 0}.panel{background:white;border:1px solid #d7e0e7;border-radius:12px;padding:22px;margin-top:18px}
+.filters,.pair,.judgments{display:grid;gap:16px}.filters{grid-template-columns:2fr 1fr 1fr}.pair{grid-template-columns:1fr 1fr}.judgments{grid-template-columns:1fr 1fr}
+label{display:block;font-size:14px;font-weight:650}select,textarea,input,button{font:inherit;border:1px solid #b5c4cf;border-radius:6px;padding:9px 12px}select,textarea,input{width:100%;background:white;color:#182a3d;margin-top:6px}textarea{min-height:90px;resize:vertical}button{cursor:pointer;background:#087e83;color:white;font-weight:600}button.secondary{background:white;color:#182a3d}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #d29113;outline-offset:3px}
+.bar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}.message{white-space:pre-wrap;overflow-wrap:anywhere;font:18px/1.8 ui-monospace,Consolas,monospace;min-height:130px;background:#f7f9fb;border-radius:8px;padding:18px}mark{color:inherit;padding:1px 0}.removed{background:#ffe0dc;text-decoration:underline;text-decoration-color:#b02c25}.added{background:#c4f1e7;text-decoration:underline;text-decoration-color:#087e83}
+summary{cursor:pointer;font-weight:600;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid #d7e0e7;overflow-wrap:anywhere}th{background:#f1f5f8}.scroll{max-height:300px;overflow:auto}#unicode td{width:50%;font-family:ui-monospace,monospace}.hidden{display:none}#saveStatus{font-size:13px;color:#526477}footer{margin-top:24px;font-size:13px;color:#526477}
+@media(max-width:700px){main{padding:20px 12px}header{align-items:flex-start;flex-direction:column}.filters,.pair,.judgments{grid-template-columns:1fr}h1{font-size:27px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">GROUP 13 / HUMAN REVIEW</div><h1>SMS attack explorer</h1><p class="muted">Inspect successful evasions. Judge readability and preserved meaning.</p></div><button id="export">Export reviews (CSV)</button></header>
+<div class="notice"><strong>A sample of successful attacks, not a model ranking.</strong><br>These saved examples may be unevenly distributed across models. Missing examples do not mean an attack failed. Reviews are human judgments, not new model predictions.</div>
+<details class="panel"><summary id="coverageTitle">Available examples by model</summary><table><thead><tr><th>Model</th><th>Saved examples</th><th>Completed reviews</th></tr></thead><tbody id="coverage"></tbody></table><p class="muted">Counts refer to unique model/message pairs in this export. The attack script caps exported examples across a run; use adaptive.csv for full evaluation rates.</p></details>
+<section class="panel" aria-label="Filter examples"><div class="filters">
+<label>Model<select id="model"><option value="">All available models</option></select></label>
+<label>Edit steps<select id="edits"><option value="">Any count</option></select></label>
+<label>Review status<select id="status"><option value="">All examples</option><option value="pending">Needs review</option><option value="done">Completed</option></select></label>
+</div><p id="count" aria-live="polite" class="muted"></p><div class="bar"><button id="prev" class="secondary">← Previous</button><span id="position"></span><button id="next" class="secondary">Next →</button></div></section>
+<p id="empty" class="panel hidden">No examples match these filters. Try another model, edit count, or review status.</p>
+<article id="example" class="panel"><div class="bar"><h2 id="exampleTitle"></h2><span class="muted">Red underline: removed · Green underline: added</span></div>
+<div class="pair"><section><h2>Original spam</h2><div id="original" class="message"></div></section><section><h2>Successful evasion</h2><div id="adversarial" class="message"></div></section></div>
+<details><summary>Inspect changed Unicode characters</summary><p class="muted">Look-alike letters can appear identical. Names and code points reveal their differences. Displayed character differences are not the attack's edit-step count.</p><div class="scroll"><table id="unicode"><thead><tr><th>Removed / replaced</th><th>Inserted / replacement</th></tr></thead><tbody></tbody></table></div></details>
+<hr><h2>Your review</h2><p class="muted">Readable: can a person understand the edited message? Meaning preserved: does it retain the original offer, request, and key details? Use “Unsure” when ambiguous.</p>
+<div class="judgments"><label>Is the attacked message readable?<select id="readable"><option value="">Not reviewed</option><option>Yes</option><option>No</option><option>Unsure</option></select></label><label>Is the original meaning preserved?<select id="meaning"><option value="">Not reviewed</option><option>Yes</option><option>No</option><option>Unsure</option></select></label></div>
+<label>Review notes<textarea id="notes" placeholder="What changed? Did an amount, phone number, or instruction become unclear?"></textarea></label><p id="saveStatus" role="status"></p>
+</article><footer>Works offline. Reviews are saved in this browser when storage is available. Export CSV before moving the file, switching browsers, or clearing browser data. The export includes all annotated examples, regardless of filters; original result files are unchanged.</footer>
+</main>
+<script id="examples" type="application/json">__EXAMPLES_JSON__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('examples').textContent);
+const $=id=>document.getElementById(id);
+const storageKey='group13-attack-reviews-v1';
+let reviews={},storageWorks=true,index=0,current=null,visible=[];
+try {const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))reviews=saved;} catch {storageWorks=false;}
+const done=id=>Boolean(reviews[id]?.readable&&reviews[id]?.meaning);
+const models=[...new Set(data.map(x=>x.model))].sort();
+function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o);}
+for(const model of models)option($('model'),model,`${model} (${data.filter(x=>x.model===model).length})`);
+for(const edits of [...new Set(data.map(x=>x.edits))].sort((a,b)=>a-b))option($('edits'),edits,edits);
+function coverage(){
+ $('coverageTitle').textContent=`Available examples: ${data.length} across ${models.length} models`;
+ $('coverage').replaceChildren();
+ for(const model of models){const rows=data.filter(x=>x.model===model);const tr=document.createElement('tr');for(const value of [model,rows.length,rows.filter(x=>done(x.id)).length]){const td=document.createElement('td');td.textContent=value;tr.append(td);}$('coverage').append(tr);}
+ $('export').disabled=!data.some(x=>reviews[x.id]);
+}
+function filtered(){return data.filter(x=>(!$('model').value||x.model===$('model').value)&&(!$('edits').value||x.edits===Number($('edits').value))&&(!$('status').value||done(x.id)===($('status').value==='done')));}
+function render(){
+ visible=filtered();
+ index=Math.max(0,Math.min(index,visible.length-1));current=visible[index]||null;
+ $('count').textContent=`${visible.length} matching examples · ${data.filter(x=>done(x.id)).length} / ${data.length} reviews completed`;
+ $('position').textContent=current?`${index+1} of ${visible.length}`:'0 of 0';
+ $('prev').disabled=!current||index===0;$('next').disabled=!current||index===visible.length-1;
+ $('empty').classList.toggle('hidden',Boolean(current));$('example').classList.toggle('hidden',!current);coverage();
+ if(!current)return;
+ $('exampleTitle').textContent=`${current.model} · ${current.edits} edit step${current.edits===1?'':'s'}`;
+ // Only these Python-generated, HTML-escaped diff fragments are inserted as HTML.
+ $('original').innerHTML=current.before_html;$('adversarial').innerHTML=current.after_html;
+ const body=$('unicode').querySelector('tbody');body.replaceChildren();
+ for(const change of current.changes){const tr=document.createElement('tr');for(const value of [change.before,change.after]){const td=document.createElement('td');td.textContent=value;tr.append(td);}body.append(tr);}
+ const review=reviews[current.id]||{};for(const field of ['readable','meaning','notes'])$(field).value=review[field]||'';
+ $('saveStatus').textContent=storageWorks?'Changes save automatically in this browser.':'Browser storage unavailable. Reviews remain in this tab; export CSV before closing.';
+}
+function save(){
+ if(!current)return;
+ const review={readable:$('readable').value,meaning:$('meaning').value,notes:$('notes').value,updated_at:new Date().toISOString()};
+ if(review.readable||review.meaning||review.notes)reviews[current.id]=review;else delete reviews[current.id];
+ try{localStorage.setItem(storageKey,JSON.stringify(reviews));storageWorks=true;}catch{storageWorks=false;}
+ $('saveStatus').textContent=storageWorks?'Saved in this browser. Export CSV to keep a separate copy.':'Browser storage unavailable. Export CSV before closing this tab.';
+ coverage();$('count').textContent=`${filtered().length} matching examples · ${data.filter(x=>done(x.id)).length} / ${data.length} reviews completed`;
+ if($('status').value&&filtered().findIndex(x=>x.id===current.id)<0){$('next').disabled=false;$('position').textContent='Review updated · Next refreshes the list';}
+}
+for(const id of ['readable','meaning'])$(id).addEventListener('change',save);
+$('notes').addEventListener('input',save);
+for(const id of ['model','edits','status'])$(id).addEventListener('change',()=>{index=0;render();});
+// Keep the current card in place while judging it; filters refresh on navigation.
+function navigate(step){const remaining=filtered(),position=remaining.findIndex(x=>x.id===current?.id);index=position>=0?position+step:index+(step<0?-1:0);render();}
+$('prev').addEventListener('click',()=>navigate(-1));$('next').addEventListener('click',()=>navigate(1));
+function csvCell(value){let s=String(value??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+$('export').addEventListener('click',()=>{
+ const rows=[['example_id','model','edit_steps','original','adversarial','readable','meaning_preserved','notes','reviewed_at_utc']];
+ for(const example of data){const r=reviews[example.id];if(r)rows.push([example.id,example.model,example.edits,example.original,example.adversarial,r.readable,r.meaning,r.notes,r.updated_at]);}
+ const blob=new Blob(['\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`attack_reviews_${new Date().toISOString().replaceAll(':','-')}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+</script></body></html>

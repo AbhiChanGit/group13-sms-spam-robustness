@@ -1,0 +1,33 @@
+\subsection{Generalization to Held-Out Obfuscation Tricks}
+\label{sec:res-heldout}
+
+The fixed-suite results test augmentation against familiar transformation
+families. To assess transfer to an unseen family, the held-out experiment
+excludes one of homoglyph substitution, leetspeak, separator insertion or
+typos from DistilBERT's training-time augmentation, while retaining the
+other three. Each resulting model is compared with the all-tricks
+\texttt{distilbert\_aug} baseline on the excluded family at full strength,
+using the same train/validation/test split and training seed. Normalization
+is disabled in this comparison so that its predefined reversal rules do
+not mask the effect of withholding a training transformation. All other
+training settings are kept fixed.
+% Protocol: TEAM_MESSAGE.md, Task 2; code/neural.py --aug --exclude;
+% code/evaluate.py, strength=1.0. This paragraph specifies the comparison;
+% it does not claim that the missing runs have been completed.
+
+\textbf{Pending results---Sami.} No held-out-trick measurements were found
+in the checked GitHub branches or pull requests on December 9, 2026.
+Insert the measured recall for each excluded family, the corresponding
+all-tricks baseline recall, and their difference in percentage points
+from \texttt{results/heldout\_tricks.csv}. No numerical finding or
+generalization conclusion is reported until those measurements exist.
+
+A recall loss relative to the all-tricks baseline would suggest that
+exposure to that family contributes to robustness. Similar recall would
+be consistent with transfer for that family under this protocol, but would
+not prove resistance to arbitrary unseen attacks. A single-seed comparison
+on the small test sample should be described cautiously, and clean recall
+and false positive rate should also be checked for changes in overall
+classification behavior. The multi-seed runs in
+Section~\ref{sec:res-seeds} do not replace this experiment: they vary
+training randomness without withholding an attack family.

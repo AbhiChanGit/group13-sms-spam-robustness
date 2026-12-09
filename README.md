@@ -45,6 +45,68 @@ cd poster && npm install pptxgenjs && node build_poster.js
 
 Models trained for the poster: `nb_word lr_word svm_word svm_char svm_word_norm svm_char_norm charcnn charcnn_aug distilbert distilbert_aug distilbert_norm distilbert_aug_norm fusion fusion_aug`.
 
+## Attack-example explorer
+
+Build an offline review page using only Python's standard library:
+
+```
+python code/attack_explorer.py
+```
+
+Open `results/attack_explorer.html` in a browser. Filter by model, edit count,
+or review status; compare highlighted original and attacked messages; expand
+the Unicode details to inspect look-alike letters. Judge readability and meaning
+preservation independently as Yes, No, or Unsure, and optionally add notes.
+Both judgments must be filled for a review to count as complete.
+
+Reviews save automatically in the browser when local storage is available.
+Use **Export reviews (CSV)** to download all annotated examples, including partial
+reviews, regardless of the current filters. Export before closing if browser
+storage is unavailable, and before moving the HTML file or changing browsers.
+The downloaded CSV includes stable example IDs, original text, attacked text,
+judgments, notes and timestamps. Spreadsheet formula-like text is prefixed with
+an apostrophe in the export. The original experiment CSVs are never modified.
+
+The page displays available counts because successful examples are a selected,
+potentially uneven sample, not a basis for estimating model evasion rates. Human
+judgments must actually be collected before reporting readability findings.
+Regenerate the page after the source CSV changes; IDs preserve reviews for
+unchanged model/message pairs in the same browser and file location.
+
+Optional paths: `python code/attack_explorer.py --input path/to/examples.csv --output path/to/explorer.html`.
+Run focused checks with `python -m unittest discover -s tests -p "test_attack_explorer.py"`.
+
+## Final-report contributions (December 9)
+
+The current empirical report sections are in `Final_Report/sections/`:
+
+- `introduction.tex`: imported from `muslim/intro-related-work-llm`; already
+  states DistilBERT's look-alike recall as **27% to 73% across five seeds**.
+  The underlying min/max in `results/seed_runs.csv` are 0.2653 and 0.7347;
+  32.65% is only the original seed-42 result.
+- `results.tex` and its four generated tables: imported from
+  `shashank/results`, then reviewed for statistical and causal wording.
+- `heldout_tricks.tex`: Sami's experiment description and interpretation
+  framework, included by the Results section. **Measured results are still
+  pending**; no `results/heldout_tricks.csv` was present in the checked branches.
+- Drift has a visible placeholder for **Aakash**. The existing FLAN-T5-small
+  subsection and its source CSVs are preserved, with a review placeholder
+  for **Muslim**.
+
+These are LaTeX section fragments for the team's final-report assembly;
+the older `Group13_SMS_Spam_Study_Report.tex` remains the literature review.
+From a final-report main file in `Final_Report/`, include
+`sections/introduction` and `sections/results` in the appropriate order.
+The Results section includes its own tables and held-out-tricks subsection.
+Regenerate the four numeric tables with `python code/report_tables.py`.
+
+To finish the held-out study, follow Task 2 in `TEAM_MESSAGE.md`: train
+`distilbert --aug --exclude <trick>` for each of `homoglyph`, `leet`,
+`separator` and `typo`, evaluate those runs alongside `distilbert_aug`, and
+save the matched comparison in `results/heldout_tricks.csv`. Compare the
+same attack strength and training seed, without normalization; do not
+replace missing results with the five-seed study.
+
 ## Rules for the team
 
 - Use the shared split in `data/split/`; never re-split.

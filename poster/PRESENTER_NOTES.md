@@ -57,22 +57,22 @@ If someone has only 10 seconds: **"99% accurate spam filters miss two thirds of 
 ## 4. Likely questions and answers
 
 **Q1. "So what is new? This is still SMS spam."**
-The reviewed SMS papers all report clean test splits. We contribute a graded obfuscation benchmark, an adaptive attack, and a defense comparison that also measures cost. And a negative result: the fusion architecture published as "noise robust" was the least robust model under our attacks.
+Our contribution is the controlled comparison of models, attacks, defenses and deployment costs in this implementation. Prior work also studies robustness; we should not claim to be the first. Our DistilBERT-based adaptation of the fusion idea performed poorly under these attacks, which does not establish that every fusion architecture fails.
 
 **Q2. "Why did six people need to do this?"**
 Six separate workstreams: baselines, neural models, attack suite, adaptive attack, drift plus defenses, deployment cost. Still running by Dec 11: drift data, held-out tricks, seeds, LLM baseline.
 
 **Q3. "Why did the fusion model fail when the paper says it is noise robust?"**
-Honest answer: we have a hypothesis, not proof yet. The DistilBERT branch probably dominates the summed features during fine-tuning, so the character branch contributes little; also look-alike letters map to character ids never seen in training. We are testing this before the final report. Also, the original paper never tested on an obfuscated set.
+We have hypotheses, not a demonstrated cause. The transformer branch might dominate the combined features; character encoding and input truncation may also contribute. Branch ablations and length-controlled tests are needed. Our model adapts the fusion idea to DistilBERT, so this result is about our implementation and evaluation, not a direct replication of the published model.
 
 **Q4. "Isn't augmentation cheating, since you train on the same tricks you test?"**
-Partly, yes, and that is why we also run the adaptive attack and the held-out trick experiment. Augmentation alone still lets 36% through under the adaptive attack. Augmentation plus normalization: 12%.
+Training on obfuscated training messages is a valid defense; the limitation is that training and evaluation use the same attack families. The adaptive search also uses those families, so it does not test genuinely unseen tricks. For DistilBERT, augmentation alone allows 36% of initially caught spam to evade the adaptive attack; adding normalization reduces this to 12%. Held-out-trick evaluation is planned, not demonstrated in the current result files. The normalizer also shares mappings with the attack generator, which should be disclosed.
 
 **Q5. "Is 98 test spam enough?"**
-No, and the poster says so: one message is about one point of recall. The large effects (96% to 33%) are far beyond that noise; small differences between defenses are not. We are adding 5 seeds.
+It supports an initial stress test, but not precise rankings between close models. One message is about one percentage point of recall. The large observed drop from 96% to 33% is compelling on this test set; we have not established statistical significance or generalization to other datasets. Multiple training seeds would measure training variability, while a larger independent test set and confidence intervals would address test-sample uncertainty. Those are different limitations.
 
 **Q6. "Why do neural models catch 100% of leetspeak spam?"**
-Digits are already a strong spam signal in this data (prices, phone numbers, short codes), so turning letters into digits makes a message look more like spam. That is a shortcut, not robustness: a filter that blocks anything with digits would also block real messages.
+A possible explanation is reliance on digit-related spam cues, since leetspeak introduces digits. The current results do not establish that mechanism. We need controlled digit substitutions and tests on legitimate messages containing digits before making a causal claim. Perfect recall for one transformation alone does not demonstrate general robustness.
 
 **Q7. "Why only attack spam, not ham?"**
 Threat model: the spammer controls spam text; ordinary users do not try to fool the filter. So we measure spam caught under attack, and blocked ham on clean messages.
@@ -81,15 +81,53 @@ Threat model: the spammer controls spam text; ordinary users do not try to fool 
 Possibly; Hur et al. (2026) found commercial LLMs more robust under drift and attacks, but at about a second per message and an API dependency. We plan a zero-shot LLM baseline for the final report. Our cheap char SVM plus normalization runs in about 1 ms.
 
 **Q9. "Can't the spammer just use a trick your normalizer doesn't know?"**
-Yes. Normalization is an arms race; that is why we combine it with training-time augmentation and character features, and why the adaptive attack, not the fixed suite, is the honest score.
+Yes. Both the fixed suite and adaptive search cover a limited set of transformations. The adaptive score is a useful additional stress test, not a guarantee against unseen attacks. We should test independently designed transformations and inspect whether normalization damages legitimate text.
 
 **Q10. "Why remove duplicates?"**
-The dataset repeats 403 messages, mostly spam templates. Without removing them, copies end up in both train and test and the test score measures memorisation.
+Removing exact duplicates before splitting prevents identical message text from appearing in multiple splits. It does not rule out related templates or near-duplicate messages crossing the split. A follow-up should group similar campaigns or templates before splitting to assess that remaining risk.
 
 ---
+
+## 5. Limitations: your presentation contribution
+
+### Speaking version (about one minute)
+
+> "Our results show that high clean accuracy can hide vulnerability to the attacks we tested, but there are limits to what we can conclude. First, the test set contains only 98 spam messages, and the reported models use a single training seed, so small differences should not be treated as reliable rankings. Second, augmentation and evaluation use the same attack families, and the normalizer shares mappings with the attack generator. Strong performance on these transformations does not prove protection against new tricks. Third, our attacks are synthetic: we have not systematically checked whether every edited message remains readable and preserves its meaning. Finally, we have not demonstrated performance on newer SMS data, and our speed measurements are local benchmarks. The next steps are independent attack tests, multiple training seeds, and a larger external test set."
+
+### Report-ready discussion
+
+**Dataset scope and uncertainty.** The current evaluation uses a single stratified split of the UCI SMS Spam Collection, with 98 spam messages in the test set. Small recall differences therefore depend on very few examples. The saved results do not report variability across training seeds or confidence intervals. Repeated training would quantify sensitivity to initialization and training order, but would not enlarge the test sample; a larger independent test set is also needed. Exact-text deduplication reduces direct leakage, but does not establish independence between related message templates. Generalization to newer campaigns, other languages, or other data sources remains untested in the current results.
+
+**Overlap between attacks and defenses.** Augmentation draws from the same four transformation families used in evaluation. The normalizer also imports the attack generator's homoglyph mapping, although it adds some extra mappings. This is not, by itself, evidence of test-message leakage; it means that the evaluation favors defenses with knowledge of the tested transformations. The adaptive attack reuses these families and therefore does not resolve this limitation. Future evaluation should include held-out augmentation families and independently designed attacks outside both the augmentation rules and normalization mappings.
+
+**Attack realism and search limits.** The synthetic transformations target eligible alphabetic words and have no systematic human check for readability or meaning preservation. Heavy obfuscation can increase message length and may interact with neural input truncation, so performance loss cannot automatically be attributed only to disrupted character or token representations. The adaptive attack assumes access to a numerical model score and permits up to eight edit steps, potentially editing a word more than once. It has no fixed query budget and greedily selects among generated candidates; it does not prove a minimum-edit attack or a worst-case robustness guarantee. Reported adaptive success is conditional on spam initially detected by each model, rather than all test spam.
+
+**False positives and deployment costs.** Attacks modify spam only, so false-positive rates describe the available clean ham and do not establish behavior on noisy or multilingual legitimate messages. Normalization could alter such messages in unintended ways. Models are also compared at their existing decision thresholds rather than a shared false-positive target. A deployment comparison should select operating thresholds on validation data and evaluate the resulting tradeoff on held-out data. Recorded latency is a local median for single-message inference after warm-up, not a measurement of production throughput or tail latency. Recorded model size is the saved weights or pipeline file size, not total runtime memory or the full deployment package.
+
+**Limits of explanatory claims.** The poor robustness of the implemented fusion model does not establish that fusion architectures are inherently unsuitable. Transformer-branch dominance and reliance on digit cues are hypotheses that require controlled ablations. Overall, the results support vulnerability and defense effectiveness under the specified evaluation, not universal robustness or a definitive deployment winner.
+
+### Evidence and follow-up work
+
+| Limitation | Evidence in this repository | Follow-up that would address it |
+|---|---|---|
+| Small test sample and unreported variability | `results/adaptive.csv` records 98 total spam; current result files contain no repeated-seed summaries | Repeat training on the shared split; separately report test uncertainty and evaluate a larger independent dataset |
+| Possible template overlap | `code/common.py` removes exact duplicate text before a random stratified split | Audit near duplicates and evaluate a separately named template-grouped split |
+| Shared attack knowledge | `code/neural.py` uses `ATTACKS` for augmentation; `code/normalize.py` imports `HOMOGLYPHS`; `code/adaptive.py` uses `ATTACKS` | Hold out augmentation families and test independent transformations outside the normalizer |
+| Unvalidated realism and truncation | `code/attacks.py` generates edits; `code/neural.py` truncates character and token inputs | Review readability and meaning; compare length-controlled attacks and log truncation |
+| Limited adaptive threat model | `code/adaptive.py` uses numerical scores and an edit budget, with variable query counts | Add a query budget and label-only evaluation; report overall post-attack recall alongside conditional evasion |
+| Limited ham and cost evaluation | `code/evaluate.py` leaves ham unperturbed; `code/latency.py` measures warm single-message medians and file sizes | Test realistic noisy ham, matched-FPR operating points, target hardware, tail latency and runtime memory |
+
+These are proposed follow-ups, not completed experiments. The existing study report is a background/literature review; the discussion above is ready to adapt into the empirical final report.
+
+### If asked whether these limitations invalidate the project
+
+> "They limit the scope of the conclusion. We observed substantial failures on controlled attacks and measured how defenses changed those outcomes. We still need broader testing before claiming that the same rankings hold for new attacks or live SMS traffic."
 
 ## Do not say
 
 - Any number that is not on the poster or in `results/`.
 - "Our model is state of the art." We are measuring robustness, not chasing accuracy.
 - "The fusion model failed because X" as a fact. It is a hypothesis.
+- "The adaptive attack proves worst-case robustness" or "finds the minimum edits." It is a bounded greedy search.
+- "More training seeds solve the small-test-set problem." Training variability and test-sample uncertainty are separate.
+- "Held-out tricks or newer-data evaluation are complete." No such results are present in the current result files.
