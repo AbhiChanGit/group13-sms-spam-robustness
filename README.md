@@ -19,6 +19,7 @@ Start here: `CLAUDE.md` (rules), `ACTION_PLAN.md` (done and left), `TEAM_MESSAGE
 | `code/adaptive.py` | Greedy black-box adaptive attack, up to 8 word edits |
 | `code/latency.py` | CPU/GPU latency per message and model size |
 | `code/seed_summary.py` | Mean and spread over training seeds -> `results/seed_summary.csv`, `results/seed_findings.md` |
+| `code/report_tables.py` | Report tables in `Final_Report/sections/tables/`, generated from `results/` |
 | `code/poster_data.py` | Collects poster numbers into `results/poster_data.json` |
 | `poster/` | Poster source (`build_poster.js`, `text.json`) and output (`Group13_Poster.pptx/.pdf`) |
 | `results/` | All CSVs and plots; every number in the poster and report comes from here |
@@ -41,6 +42,7 @@ python code/evaluate.py --test data/drift/x.csv        # clean scores on another
 python code/adaptive.py                                # adaptive.csv, adaptive_examples.csv
 python code/latency.py                                 # latency.csv
 python code/seed_summary.py                            # seed spread (after --seed runs)
+python code/report_tables.py                           # report tables from results/
 python code/poster_data.py                             # poster numbers
 cd poster && npm install pptxgenjs && node build_poster.js
 ```
