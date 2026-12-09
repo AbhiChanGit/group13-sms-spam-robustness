@@ -1,0 +1,21 @@
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 15/100 [00:00<00:00, 133.23it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 765.05it/s]
+[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[distilbert_s1] epoch 1/4 loss 0.0940 val f1 0.9630 fpr 0.0000
+[distilbert_s1] epoch 2/4 loss 0.0176 val f1 0.9524 fpr 0.0015
+[distilbert_s1] epoch 3/4 loss 0.0029 val f1 0.9579 fpr 0.0015
+[distilbert_s1] epoch 4/4 loss 0.0003 val f1 0.9579 fpr 0.0015
+{'model': 'distilbert_s1', 'split': 'test', 'train_seconds': 115.9, 'accuracy': 0.9897, 'precision': 0.9891, 'recall': 0.9286, 'f1': 0.9579, 'fpr': 0.0015}

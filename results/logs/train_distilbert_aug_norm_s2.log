@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 1098.18it/s]
+[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/kernels/kernels-community/activation/tree/4f0a0db9ca95992e611290b1c22809ff9e261117/build
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/kernels/kernels-community/activation/tree/4f0a0db9ca95992e611290b1c22809ff9e261117/build
+Rate limited. Waiting 17.0s before retry [Retry 1/5].
+WARNING:huggingface_hub.utils._http:Rate limited. Waiting 17.0s before retry [Retry 1/5].
+[distilbert_aug_norm_s2] epoch 1/4 loss 0.0857 val f1 0.9583 fpr 0.0029
+[distilbert_aug_norm_s2] epoch 2/4 loss 0.0169 val f1 0.9400 fpr 0.0118
+[distilbert_aug_norm_s2] epoch 3/4 loss 0.0064 val f1 0.9534 fpr 0.0044
+[distilbert_aug_norm_s2] epoch 4/4 loss 0.0078 val f1 0.9347 fpr 0.0118
+{'model': 'distilbert_aug_norm_s2', 'split': 'test', 'train_seconds': 137.5, 'accuracy': 0.991, 'precision': 0.9892, 'recall': 0.9388, 'f1': 0.9634, 'fpr': 0.0015}

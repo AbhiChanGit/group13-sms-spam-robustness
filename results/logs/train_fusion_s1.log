@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 27/100 [00:00<00:00, 267.00it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 969.71it/s]
+[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/distilbert-base-uncased/tree/main
+Rate limited. Waiting 19.0s before retry [Retry 1/5].
+[fusion_s1] epoch 1/4 loss 0.1056 val f1 0.9684 fpr 0.0000
+[fusion_s1] epoch 2/4 loss 0.0203 val f1 0.9524 fpr 0.0015
+[fusion_s1] epoch 3/4 loss 0.0053 val f1 0.9579 fpr 0.0015
+[fusion_s1] epoch 4/4 loss 0.0089 val f1 0.9637 fpr 0.0029
+{'model': 'fusion_s1', 'split': 'test', 'train_seconds': 117.2, 'accuracy': 0.991, 'precision': 0.9892, 'recall': 0.9388, 'f1': 0.9634, 'fpr': 0.0015}

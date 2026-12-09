@@ -67,7 +67,7 @@ Claimed contributions:
 
 - [ ] **Drift test.** Download a newer SMS set (super_sms_dataset 2012 to 2023, or the Mendeley SMS Phishing Dataset 2022), save as `data/drift/<name>.csv` with columns `text,y`, evaluate all UCI trained models on it. Needs a Kaggle or Mendeley login.
 - [ ] **Held-out tricks.** Retrain `distilbert --aug` with one trick removed from `augment()`, test on that trick. Shows whether augmentation generalises or memorises.
-- [ ] **Seeds.** Retrain the main neural models with 5 seeds; report mean and spread. The test set has only 98 spam, so single-seed differences of 1 to 2 points are noise.
+- [x] **Seeds.** Retrain the main neural models with 5 seeds; report mean and spread. The test set has only 98 spam, so single-seed differences of 1 to 2 points are noise.
 - [ ] **Error analysis.** Pick 4 to 6 examples from `results/adaptive_examples.csv`; inspect ham blocked by each defense.
 - [ ] **LLM zero-shot baseline (optional).** Clean vs obfuscated test spam.
 - [ ] **Why did the fusion fail?** Our hypothesis (not yet tested): the DistilBERT branch dominates the summed features during fine-tuning, so the character branch adds little; and look-alike letters map to character ids never seen in training. Test by checking the norm of each branch's contribution, or by training the fusion with augmentation only on the char branch.
