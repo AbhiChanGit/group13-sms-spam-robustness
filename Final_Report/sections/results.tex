@@ -1,0 +1,158 @@
+\section{Results}
+\label{sec:results}
+
+% Owners: Shashank (draft) and Sami. Every number below is from a CSV in
+% results/, and each paragraph names its source. The tables are generated:
+% run `python code/report_tables.py` after any rerun; do not edit them by hand.
+% Paths assume the main .tex file sits in Final_Report/.
+
+All results are on the shared test split (98 spam, 678 ham). Unless stated
+otherwise, a number comes from the single seed-42 run of each model. Because
+one spam message is about one point of recall, we treat differences under
+about three points as noise and use the five-seed study in
+Section~\ref{sec:res-seeds} to judge the larger ones.
+
+\subsection{Clean Test Performance}
+\label{sec:res-clean}
+
+Table~\ref{tab:clean} confirms that the clean benchmark is close to solved.
+Every model reaches between 98.1\% and 99.4\% accuracy and blocks at most
+0.7\% of ham. A linear SVM on character n-grams reaches 99.2\% accuracy and
+an F1 of 0.969 in about one second of training. DistilBERT and DistilBERT
+with augmentation and normalization share the best seed-42 F1 (0.974), but
+across five seeds DistilBERT averages $0.966 \pm 0.006$, the defended model
+$0.964 \pm 0.011$ and the fusion model $0.962 \pm 0.005$
+(Table~\ref{tab:seeds}). The clean benchmark therefore cannot rank the
+transformer models.
+% Source: results/clean_baselines.csv, results/clean_neural.csv (test rows);
+% results/seed_summary.csv (clean_f1).
+
+\input{sections/tables/clean}
+
+\subsection{Rule-Based Obfuscation}
+\label{sec:res-robust}
+
+Table~\ref{tab:robust} reports spam recall when every word of every test
+spam is obfuscated. Ham is never altered, so each model's false positive
+rate is the same as on clean data.
+
+\emph{Undefended transformers fail under obfuscation.}
+With look-alike letters, DistilBERT's recall falls from 95.9\% on clean
+spam to 71.4\% when half the words are changed and to 32.6\% when all are
+(Fig.~\ref{fig:homoglyph}). The fusion model, which adds a character CNN to
+DistilBERT, falls further, to 17.4\%. Separators (for example
+\texttt{f.r.e.e}) are the hardest trick: DistilBERT keeps 26.5\% and the
+fusion model 12.2\%. Word-level classical models lose about 25 to 50
+points on every trick.
+% Source: results/robustness.csv (distilbert, fusion; homoglyph strengths
+% 0.0, 0.5, 1.0); results/robustness_summary.csv.
+
+\emph{Character features help, but not against every trick.} The character
+SVM keeps 86.7\% under look-alikes but drops to 46.9\% under separators,
+because separators leave no run of real letters for its n-grams to match.
+The character CNN, with no defense, stays between 84.7\% and 100\% on every
+trick.
+% Source: results/robustness_summary.csv (svm_char, charcnn).
+
+\emph{Normalization and augmentation recover most of the loss.} The
+character SVM with normalization stays between 88.8\% and 94.9\% on every
+trick. DistilBERT with augmentation alone reaches 100\% on look-alikes and
+separators but only 68.4\% on typos; with normalization alone it reaches
+63.3\% on typos. Combining both, the seed-42 model stays at 95.9\% or more
+on every trick. Section~\ref{sec:res-seeds} shows that this typo result does
+not hold across seeds.
+% Source: results/robustness_summary.csv (svm_char_norm, distilbert_aug,
+% distilbert_norm, distilbert_aug_norm).
+
+\emph{Leetspeak recall is a shortcut.} Every neural model catches 100\% of
+leetspeak spam. Digits (prices, phone numbers, short codes) are already a
+strong spam cue in this dataset, so replacing letters with digits makes a
+message look \emph{more} like spam to these models. We do not count this as
+robustness.
+% Source: results/robustness_summary.csv (leet column); results/seed_summary.csv
+% (recall_leet is 1.0 for all 20 seed runs).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/robustness_homoglyph.png}
+\caption{Spam recall as the fraction of words with look-alike letters grows
+from 0 to 1 (seed 42, all 14 models).}
+\label{fig:homoglyph}
+\end{figure}
+
+\input{sections/tables/robustness}
+
+\subsection{Adaptive Attack}
+\label{sec:res-adaptive}
+
+The rule-based suite changes random words; the adaptive attack picks the
+edit that lowers the model's spam score most, one word at a time, and sees
+only the score. Table~\ref{tab:adaptive} reports the share of caught spam it
+gets past each model within 1, 4 and 8 edited words.
+
+Within eight edits the attack evades 66.0\% of the spam that DistilBERT
+catches, 66.7\% for the word SVM and 77.4\% for the fusion model.
+Augmentation alone, which looked complete against random tricks, still
+lets 35.9\% through. The lowest evasion rates belong to the character CNN
+with augmentation (9.9\%), DistilBERT with augmentation and normalization
+(11.7\%), the plain character CNN (13.2\%) and the character SVM with
+normalization (17.2\%). Across seeds, the defended DistilBERT and the plain
+character CNN are within one standard deviation of each other
+($15.1 \pm 4.6$\% and $14.1 \pm 2.1$\%), so we do not rank these defenses against each other.
+% Source: results/adaptive.csv (success_at_8); results/seed_summary.csv
+% (adaptive_at_8).
+
+\input{sections/tables/adaptive_cost}
+
+\subsection{Variation Across Training Seeds}
+\label{sec:res-seeds}
+
+We retrained four neural models with four extra seeds (five runs each) and
+repeated both evaluations (Table~\ref{tab:seeds}). The attacks are identical
+across seeds; only weight initialization, batch order and dropout change.
+
+The main contrast survives. Under look-alikes and separators, every
+defended DistilBERT run catches at least 86\% of spam, while no undefended
+DistilBERT run catches more than 74\%, and no undefended fusion run more
+than 72\%.
+% Source: results/seed_runs.csv (min of distilbert_aug_norm recall_homoglyph
+% and recall_separator; max of distilbert and fusion recall_homoglyph).
+
+Several seed-42 numbers, however, are near the edge of their range.
+DistilBERT's look-alike recall is $51.6 \pm 21.4$\% (27\% to 73\%) rather
+than 32.6\%, and its adaptive evasion is $44.1 \pm 21.3$\% (19\% to 67\%).
+The fusion model's 77.4\% adaptive evasion and 12.2\% separator recall are
+its worst seeds. The defended model's typo recall is $82.7 \pm 9.8$\% (68\%
+to 96\%), so 95.9\% was its best seed, and typos remain its weak spot. On
+average the fusion model is still less robust than plain DistilBERT
+(look-alike $34.1$\% vs $51.6$\%, adaptive evasion $63.2$\% vs $44.1$\%),
+but individual seeds overlap.
+% Source: results/seed_summary.csv; results/seed_runs.csv.
+
+The spread itself is a finding. Clean F1 varies by less than 0.012 standard
+deviation for every model, yet the undefended transformers' look-alike
+recall varies by more than 21 points. Two DistilBERT runs that are
+indistinguishable on clean data can differ by 47 points under attack. The
+defended and character-level models vary by 1 to 10 points (standard
+deviation) on every attacked metric.
+% Source: results/seed_summary.csv (std of clean_f1, recall_homoglyph);
+% results/seed_runs.csv (distilbert_s1 0.7347 vs distilbert_s3 0.2653).
+
+\input{sections/tables/seeds}
+
+\subsection{Deployment Cost}
+\label{sec:res-cost}
+
+Robustness does not require a large model. The character SVM with
+normalization takes 1.2~ms per message on a CPU and 0.8~MB on disk, and the
+character CNN 1.0~ms and 0.4~MB. Every DistilBERT-based model, including
+the fusion model, takes 26.4 to 27.8~ms per message and 265 to 266~MB
+(Table~\ref{tab:adaptive}): more than 20 times slower and over 300 times
+larger than the normalized character SVM.
+% Source: results/latency.csv (cpu_ms_per_msg, size_mb). Neural training
+% times are not reported: they depend on the machine (see CLAUDE.md).
+
+% TODO (Sami, Task 2): held-out tricks subsection from results/heldout_tricks.csv.
+% TODO (Aakash, Task 1): concept-drift subsection from results/external_<name>.csv,
+%   or a sentence moving drift to Future Work.
+% TODO (Muslim, PR #1): LLM zero-shot baseline from results/llm_zero_shot.csv once merged.
