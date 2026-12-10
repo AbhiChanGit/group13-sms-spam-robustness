@@ -1,0 +1,29 @@
+\section{Introduction}
+
+A spam filter makes two decisions that matter to a phone user. It can let an
+unwanted solicitation through, or it can block a legitimate message, such as
+a verification code. Overall accuracy combines these errors into a single
+number. On the SMS Spam Collection, where legitimate messages (ham) outnumber
+spam~\cite{almeida2011}, even a substantial change in the fraction of spam
+caught can be easy to overlook.
+
+Character changes pose a particular test for text classifiers. A reader may
+recognize a familiar word when one of its letters is replaced by a look-alike
+from another alphabet. A tokenizer can assign that spelling a different
+sequence of tokens. We trained a DistilBERT classifier five times, each with a
+different random seed. These runs caught 92.9\% to 95.9\% of the original test
+spam. On the same messages with full-strength look-alike substitutions, they
+caught only 27\% to 73\%. The labels and the legitimate messages were identical
+in the two evaluations.
+% Source: results/seed_runs.csv, base=distilbert, clean_recall and
+% recall_homoglyph, min and max over seeds 42 and 1-4.
+
+We ask which representations and defenses preserve spam recall as the text
+changes, and what those defenses cost. We compare word- and character-based
+classifiers, a transformer encoder, and a model that combines transformer and
+character features. We evaluate these systems on a common, deduplicated split
+under graded character changes and a separate score-based stress test. We
+also examine input normalization and training with disguised examples. For
+each defense, recall on altered spam measures the benefit, while the false
+positive rate on clean ham, inference latency, and model size describe the
+trade-offs a user or system operator would face.
